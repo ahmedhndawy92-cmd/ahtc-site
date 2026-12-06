@@ -73,6 +73,8 @@ def page(path, title, meta, body, active="", schemas=(), kw="", ogtype="website"
 <link rel="icon" href="/img/icon32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AHTC"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="/fonts/Lalezar-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWHRVFMQ"></script>
 <style>{CSS}</style>
 {sc}
 </head>
@@ -98,7 +100,7 @@ def page(path, title, meta, body, active="", schemas=(), kw="", ogtype="website"
   <div><h3>الفروع</h3><ul>{br}</ul></div>
   <div><h3>تواصل</h3><ul><li><a href="tel:{PHONE1}">{PHONE1}</a></li><li><a href="tel:{PHONE2}">{PHONE2}</a></li><li><a href="{wa()}" rel="nofollow">واتساب</a></li><li><a href="{FB}" rel="noopener">فيسبوك</a></li><li><a href="https://www.youtube.com/@ahtc-eg" rel="noopener">يوتيوب</a></li></ul></div>
  </div>
- <div class="legal"><span>© {date.today().year} AHTC، د. أحمد هنداوي</span><span>المحتوى للتوعية، ومش بديل عن استشارة على حالتك.</span></div>
+ <div class="legal"><span>© {date.today().year} AHTC، د. أحمد هنداوي</span><span>المحتوى للتوعية، ومش بديل عن استشارة على حالتك.</span><span>بنستخدم Google Analytics علشان نعرف عدد الزوار والصفحات اللي بتتقرا، من غير ما نعرف إنت مين.</span></div>
 </div></footer>
 <a class="wa-float" href="{wa()}" rel="nofollow" aria-label="تواصل على واتساب">{WA_ICON}<span>اسألنا على واتساب</span></a>
 {INSTALL_UI}
@@ -526,9 +528,9 @@ urls = ["/", "/news/"] + [news_url(n) for n in NEWS] + ["/tools/", "/calendar/",
 open(OUT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /portal/\n\nSitemap: {BASE}/sitemap.xml\n")
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; "
-       "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com; connect-src 'self'; "
+       "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests")
 # admin (Decap CMS) gets its own policy; every other path gets the strict one
 os.makedirs(OUT + "/admin", exist_ok=True)
