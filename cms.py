@@ -58,8 +58,8 @@ ADMIN_CONFIG = """backend:
   name: github
   repo: {repo}
   branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
+  base_url: https://ahtc-eg.com
+  auth_endpoint: .netlify/functions/auth
   open_authoring: true
   commit_messages:
     create: 'مقال جديد: {{{{slug}}}}'
