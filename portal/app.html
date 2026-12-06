@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة AHTC | تسجيل الدخول</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/img/icon32.png" sizes="32x32">
+<link rel="preload" href="/fonts/Lalezar-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*__SITECSS__*/</style>
+<style>
+body{background:var(--ledger)}
+.demo{background:#fff4d6;border-bottom:1px solid #f0d58a;color:#5a4300;font-size:14.5px;text-align:center;padding:8px 16px}
+.ptop{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.ptop .bar{height:68px}
+.ptop .who{margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.linkbtn{background:none;border:0;font:inherit;color:var(--steel);text-decoration:underline;cursor:pointer;padding:0}
+/* auth */
+.auth{min-height:calc(100vh - 110px);display:grid;grid-template-columns:1fr 1fr}
+.auth-side{background:var(--ink);color:#fff;padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.auth-side h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1.15;margin:0 0 14px}
+.auth-side p{color:#c4c8cf;max-width:460px;margin:0 0 10px}
+.auth-side svg{position:absolute;inset-inline-start:-40px;bottom:-30px;width:70%;opacity:.9}
+.auth-side svg path{fill:none;stroke:var(--red);stroke-width:14}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card-auth{background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:30px;width:100%;max-width:440px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{font:inherit;font-weight:700;border:0;background:none;border-radius:999px;padding:10px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:14px;color:var(--steel);margin:4px 0 0}
+.err{color:var(--red);font-size:14.5px;min-height:22px;margin:4px 0 8px}
+.full{width:100%}
+.demo-accts{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14.5px;color:var(--steel)}
+.demo-accts button{margin:6px 0 0 6px}
+.chipbtn{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--ledger);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chipbtn:hover{border-color:var(--ink)}
+/* dashboard */
+.dash{padding-block:28px 64px}
+.dash-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dash-head h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,48px);margin:0;color:var(--ink);line-height:1.2}
+.dash-head p{margin:4px 0 0;color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h2{font-size:19px;margin:0 0 14px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}.c6{grid-column:span 6}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1;color:var(--ink)}
+.stat span{color:var(--steel);font-size:15px}
+.stat.red b{color:var(--red)}
+.track{list-style:none;margin:0;padding:0}
+.track li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:18px}
+.track li:not(:last-child):before{content:"";position:absolute;right:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.track .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.track .done .dot{background:var(--ink);border-color:var(--ink);color:#fff}
+.track .now .dot{border-color:var(--red);color:var(--red)}
+.track b{display:block;color:var(--ink)}
+.track small{color:var(--steel)}
+.svc-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.svc-pick button{font:inherit;font-size:14.5px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.svc-pick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+table.t th{color:var(--steel);font-weight:500;font-size:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--ledger)}
+.badge.ok{background:#e6f4ea;color:#1e6b34}.badge.wait{background:#fff4d6;color:#7a5b00}.badge.late{background:#fde7ea;color:var(--red)}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--steel);cursor:pointer;transition:border-color .15s,background .15s}
+.drop.over,.drop:hover{border-color:var(--ink);background:var(--ledger)}
+.drop b{color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+.slots button{font:inherit;font-size:14.5px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.slots button:disabled{opacity:.35;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.days button{flex:none;font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;text-align:center;min-width:72px}
+.days button small{display:block;color:var(--steel);font-size:12.5px}
+.days button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.days button[aria-pressed=true] small{color:#c4c8cf}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:500;z-index:99;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.empty{color:var(--steel);text-align:center;padding:18px}
+.side-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.side-nav button{font:inherit;font-weight:700;font-size:15px;border:0;background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;border:1px solid var(--line)}
+.side-nav button[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){
+ .auth{grid-template-columns:1fr}.auth-side{min-height:260px}
+ .c4,.c5,.c6,.c7,.c8{grid-column:span 12}
+ .slots{grid-template-columns:repeat(3,1fr)}.row2{grid-template-columns:1fr}
+ table.t .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="note">نسخة تجريبية للعرض: البيانات محفوظة على جهازك بس. ما ترفعش مستندات حقيقية.</div>
+<header class="ptop"><div class="wrap bar">
+ <a class="brand" href="/" aria-label="موقع AHTC الرئيسي"><img src="/img/logo.png" alt="AHTC" width="110" height="69" style="height:46px;width:auto"></a>
+ <div class="who" id="who"></div>
+</div></header>
+<main id="app" class="wrap"></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const WA='https://wa.me/201000750078';
+const SERVICES=['فتح ملف ضريبي','الفاتورة الإلكترونية','إقرار القيمة المضافة','الفحص والطعون','تأسيس شركة / تحويل منشأة','مراجعة الحسابات'];
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+
+/* ---------- storage (demo only) ---------- */
+const KEY='ahtc_demo_v1';
+function seed(){
+ const d=new Date(), add=n=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+ return {
+  users:[
+   {id:'u1',email:'client@demo.com',pass:'123456',role:'client',name:'شركة النور للتجارة',phone:'01000000000',code:'C-1024'},
+   {id:'u2',email:'staff@demo.com',pass:'123456',role:'staff',name:'محمد علي',code:'E-07'},
+   {id:'u3',email:'admin@demo.com',pass:'123456',role:'admin',name:'د. أحمد هنداوي',code:'E-01'}],
+  files:{'C-1024':[
+   {svc:'إقرار القيمة المضافة',step:2,steps:['استلام المستندات','مراجعة الفواتير','تقديم الإقرار','تم'],note:'إقرار شهر نوفمبر'},
+   {svc:'الفاتورة الإلكترونية',step:3,steps:['التسجيل','ربط التوقيع','تكويد الأصناف','التشغيل'],note:'المنظومة شغالة'}]},
+  deadlines:{'C-1024':[{t:'إقرار القيمة المضافة – نوفمبر',d:add(12)},{t:'إقرار ضريبة المرتبات – الربع الرابع',d:add(40)}]},
+  docs:{'C-1024':[{n:'فواتير مشتريات نوفمبر.pdf',d:add(-3),s:'ok'},{n:'كشف حساب بنكي.pdf',d:add(-1),s:'wait'}]},
+  bookings:[],
+  clients:[{code:'C-1024',name:'شركة النور للتجارة',emp:'E-07',svc:'إقرار القيمة المضافة',st:'wait'},
+           {code:'C-1031',name:'مؤسسة الأمل للمقاولات',emp:'E-07',svc:'الفحص والطعون',st:'late'},
+           {code:'C-1040',name:'صيدلية الشفاء',emp:'E-09',svc:'فتح ملف ضريبي',st:'ok'}],
+  logs:[{date:add(-1),emp:'E-07',client:'C-1024',act:'مراجعة فواتير مشتريات نوفمبر',min:45},
+        {date:add(-1),emp:'E-09',client:'C-1040',act:'تقديم طلب فتح ملف ضريبي',min:60}],
+  session:null};
+}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){return seed()}}
+let DB=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+const me=()=>DB.users.find(u=>u.id===DB.session);
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ---------- header ---------- */
+function header(){
+ const u=me();
+ $('#who').innerHTML=u?`<span>${esc(u.name)}</span><span class="avatar" aria-hidden="true">${esc(u.name.trim()[0])}</span><button class="linkbtn" id="out">تسجيل خروج</button>`
+  :`<a class="textlink" href="/">ارجع للموقع</a>`;
+ if(u)$('#out').onclick=()=>{DB.session=null;save();go('login')};
+}
+
+/* ---------- auth ---------- */
+function authView(tab){
+ document.title='بوابة AHTC | '+(tab==='register'?'إنشاء حساب':'تسجيل الدخول');
+ $('#app').className='';
+ $('#app').innerHTML=`<section class="auth">
+ <div class="auth-side"><h1>بوابة عملاء AHTC</h1>
+  <p>تابع ملفك الضريبي خطوة بخطوة، وارفع مستنداتك، واحجز استشارة مع د. أحمد هنداوي، كله من مكان واحد.</p>
+  <p>ولفريق المكتب: سجّل إجراءات اليوم على كل عميل بالكود.</p>
+  <svg viewBox="0 0 400 160" aria-hidden="true"><path d="M10 150 L200 20 L390 150"/></svg></div>
+ <div class="auth-main"><div class="card-auth">
+  <div class="tabs" role="tablist">
+   <button role="tab" id="t-login" aria-selected="${tab!=='register'}">تسجيل الدخول</button>
+   <button role="tab" id="t-reg" aria-selected="${tab==='register'}">حساب جديد</button></div>
+  <div id="form"></div>
+ </div></div></section>`;
+ $('#t-login').onclick=()=>go('login');$('#t-reg').onclick=()=>go('register');
+ tab==='register'?regForm():loginForm();
+}
+function loginForm(){
+ $('#form').innerHTML=`<form id="f" novalidate>
+  <div class="field"><label for="em">الإيميل</label><input id="em" type="email" autocomplete="username" required></div>
+  <div class="field"><label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <p class="err" id="er" role="alert"></p>
+  <button class="btn full" type="submit">دخول</button></form>
+  <div class="demo-accts">جرّب بحساب تجريبي:<br>
+   <button class="chipbtn" data-e="client@demo.com">عميل</button><button class="chipbtn" data-e="staff@demo.com">موظف</button><button class="chipbtn" data-e="admin@demo.com">المدير</button></div>`;
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{$('#em').value=b.dataset.e;$('#pw').value='123456';$('#f').requestSubmit()});
+ $('#f').onsubmit=e=>{e.preventDefault();
+  const u=DB.users.find(x=>x.email.toLowerCase()===$('#em').value.trim().toLowerCase()&&x.pass===$('#pw').value);
+  if(!u){$('#er').textContent='الإيميل أو كلمة السر غلط. راجعهم وجرّب تاني.';return}
+  DB.session=u.id;save();go(u.role==='client'?'client':'staff')};
+}
+function regForm(){
+ $('#form').innerHTML=`<form id="f" novalidate>
+  <div class="field"><label for="nm">اسمك أو اسم النشاط</label><input id="nm" required autocomplete="organization"></div>
+  <div class="row2"><div class="field"><label for="ph">الموبايل</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" required></div>
+  <div class="field"><label for="em">الإيميل</label><input id="em" type="email" autocomplete="email" required></div></div>
+  <div class="field"><label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="new-password" minlength="6" required><p class="hint">6 حروف أو أرقام على الأقل.</p></div>
+  <p class="err" id="er" role="alert"></p>
+  <button class="btn full" type="submit">إنشاء الحساب</button>
+  <p class="hint" style="margin-top:12px">حسابات فريق المكتب بيعملها المدير من لوحة التحكم.</p></form>`;
+ $('#f').onsubmit=e=>{e.preventDefault();
+  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),em=$('#em').value.trim(),pw=$('#pw').value;
+  if(!nm||!ph||!em||pw.length<6){$('#er').textContent='كمّل كل الخانات، وكلمة السر 6 حروف على الأقل.';return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){$('#er').textContent='الإيميل مكتوب غلط.';return}
+  if(DB.users.some(u=>u.email.toLowerCase()===em.toLowerCase())){$('#er').textContent='الإيميل ده عليه حساب. سجّل دخول بدل كده.';return}
+  const code='C-'+(1100+DB.users.length);
+  const u={id:'u'+Date.now(),email:em,pass:pw,role:'client',name:nm,phone:ph,code};
+  DB.users.push(u);DB.files[code]=[];DB.deadlines[code]=[];DB.docs[code]=[];
+  DB.clients.push({code,name:nm,emp:'—',svc:'عميل جديد',st:'wait'});
+  DB.session=u.id;save();toast('اتعمل حسابك. كود العميل بتاعك '+code);go('client')};
+}
+
+/* ---------- client ---------- */
+let bk={svc:SERVICES[0],day:null,slot:null};
+function clientView(){
+ const u=me(); if(!u)return go('login');
+ document.title='بوابة AHTC | ملفي';
+ const files=DB.files[u.code]||[],dl=(DB.deadlines[u.code]||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),docs=DB.docs[u.code]||[];
+ const mine=DB.bookings.filter(b=>b.code===u.code);
+ const next=dl[0];const daysLeft=next?Math.ceil((new Date(next.d)-new Date(today()))/864e5):null;
+ $('#app').className='wrap dash';
+ $('#app').innerHTML=`<div class="dash-head"><div><h1>أهلًا، ${esc(u.name)}</h1><p>كود العميل: <b>${esc(u.code)}</b></p></div>
+  <a class="btn" href="${WA}?text=${encodeURIComponent('السلام عليكم، أنا عميل AHTC كود '+u.code)}" rel="nofollow">كلّم المكتب على واتساب</a></div>
+ <div class="grid">
+  <div class="panel c4 stat"><b>${files.length}</b><span>خدمات شغالة على ملفك</span></div>
+  <div class="panel c4 stat ${daysLeft!==null&&daysLeft<15?'red':''}"><b>${daysLeft===null?'—':daysLeft+' يوم'}</b><span>${next?'على '+esc(next.t):'مفيش مواعيد قريبة'}</span></div>
+  <div class="panel c4 stat"><b>${docs.length}</b><span>مستند مرفوع</span></div>
+
+  <section class="panel c7" aria-labelledby="h-st"><h2 id="h-st">حالة ملفك</h2>
+   ${files.length?files.map(f=>`<h3 style="font-size:17px;margin:4px 0 12px">${esc(f.svc)} <small style="color:var(--steel);font-weight:400">· ${esc(f.note)}</small></h3>
+   <ol class="track">${f.steps.map((s,i)=>`<li class="${i<f.step?'done':i===f.step?'now':''}"><span class="dot">${i<f.step?'✓':i+1}</span><div><b>${esc(s)}</b><small>${i<f.step?'خلصت':i===f.step?'شغالين عليها دلوقتي':'لسه'}</small></div></li>`).join('')}</ol>`).join('')
+   :`<p class="empty">لسه مفيش خدمات على ملفك. احجز استشارة وهنبدأ معاك.</p>`}
+  </section>
+
+  <section class="panel c5" aria-labelledby="h-dl"><h2 id="h-dl">مواعيدك الجاية</h2>
+   ${dl.length?`<table class="t"><tbody>${dl.map(x=>`<tr><td>${esc(x.t)}</td><td style="white-space:nowrap">${fmt(x.d)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">مفيش مواعيد مسجلة.</p>'}
+  </section>
+
+  <section class="panel c6" aria-labelledby="h-up"><h2 id="h-up">ارفع مستنداتك</h2>
+   <label class="drop" id="drop" for="fi"><b>اسحب الملفات هنا</b> أو اضغط تختار<br><small>PDF أو صور، فواتير وإخطارات وكشوف حساب</small></label>
+   <input id="fi" type="file" multiple hidden accept=".pdf,image/*">
+   <table class="t" style="margin-top:14px"><thead><tr><th>المستند</th><th class="hide-m">تاريخ الرفع</th><th>الحالة</th></tr></thead>
+   <tbody id="docs">${docs.length?docs.slice().reverse().map(d=>`<tr><td>${esc(d.n)}</td><td class="hide-m">${fmt(d.d)}</td><td><span class="badge ${d.s}">${d.s==='ok'?'اتراجع':'قيد المراجعة'}</span></td></tr>`).join(''):'<tr><td colspan="3" class="empty">لسه ما رفعتش مستندات.</td></tr>'}</tbody></table>
+  </section>
+
+  <section class="panel c6" aria-labelledby="h-bk"><h2 id="h-bk">احجز استشارة</h2>
+   <div class="svc-pick" role="group" aria-label="نوع الاستشارة">${SERVICES.map(s=>`<button type="button" aria-pressed="${s===bk.svc}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+   <div class="days" role="group" aria-label="اليوم" id="days"></div>
+   <div class="slots" role="group" aria-label="الساعة" id="slots"></div>
+   <div class="field"><label for="q">سؤالك باختصار (اختياري)</label><textarea id="q" rows="2"></textarea></div>
+   <button class="btn full" id="book" disabled>احجز الميعاد</button>
+   ${mine.length?`<h3 style="font-size:16px;margin:18px 0 6px">حجوزاتك</h3><table class="t"><tbody>${mine.map(b=>`<tr><td>${esc(b.svc)}</td><td>${fmt(b.day)} – ${esc(b.slot)}</td><td><span class="badge wait">في انتظار التأكيد</span></td></tr>`).join('')}</tbody></table>`:''}
+  </section>
+ </div>`;
+ // upload (demo: names only)
+ const drop=$('#drop'),fi=$('#fi');
+ const addFiles=list=>{[...list].forEach(f=>DB.docs[u.code].push({n:f.name,d:today(),s:'wait'}));save();toast('اترفع '+list.length+' مستند، والمكتب هيراجعه');clientView()};
+ fi.onchange=()=>fi.files.length&&addFiles(fi.files);
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+ drop.addEventListener('drop',e=>e.dataTransfer.files.length&&addFiles(e.dataTransfer.files));
+ // booking
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{bk.svc=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const work=[];const d0=new Date();for(let i=1;work.length<10;i++){const x=new Date(d0);x.setDate(d0.getDate()+i);if(x.getDay()!==5)work.push(x.toISOString().slice(0,10))}
+ if(!bk.day||!work.includes(bk.day))bk.day=work[0];
+ const taken=new Set(DB.bookings.map(b=>b.day+'|'+b.slot));
+ const renderDays=()=>{$('#days').innerHTML=work.map(d=>{const x=new Date(d+'T12:00:00');return `<button type="button" data-d="${d}" aria-pressed="${d===bk.day}">${DAYS[x.getDay()]}<small>${x.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}</small></button>`}).join('');
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{bk.day=b.dataset.d;bk.slot=null;renderDays();renderSlots()})};
+ const renderSlots=()=>{const S=['9:00','10:00','11:00','12:00','1:00','2:00','3:00','4:00'];
+  $('#slots').innerHTML=S.map(s=>`<button type="button" data-t="${s}" aria-pressed="${s===bk.slot}" ${taken.has(bk.day+'|'+s)?'disabled':''}>${s}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{bk.slot=b.dataset.t;renderSlots()});$('#book').disabled=!bk.slot};
+ renderDays();renderSlots();
+ $('#book').onclick=()=>{const b={code:u.code,svc:bk.svc,day:bk.day,slot:bk.slot,q:$('#q').value.trim()};DB.bookings.push(b);save();
+  const msg=`السلام عليكم، حجزت استشارة من بوابة AHTC\nالعميل: ${u.name} (${u.code})\nالخدمة: ${b.svc}\nالميعاد: ${fmt(b.day)} الساعة ${b.slot}${b.q?'\nالسؤال: '+b.q:''}`;
+  bk.slot=null;toast('اتسجل الحجز. أكّده مع المكتب على واتساب');clientView();
+  window.open(WA+'?text='+encodeURIComponent(msg),'_blank','noopener')};
+}
+
+/* ---------- staff / admin ---------- */
+let stTab='today';
+function staffView(){
+ const u=me(); if(!u)return go('login'); if(u.role==='client')return go('client');
+ const admin=u.role==='admin';
+ document.title='بوابة AHTC | فريق المكتب';
+ const myClients=admin?DB.clients:DB.clients.filter(c=>c.emp===u.code);
+ const logs=(admin?DB.logs:DB.logs.filter(l=>l.emp===u.code)).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const todayMin=logs.filter(l=>l.date===today()).reduce((s,l)=>s+(+l.min||0),0);
+ $('#app').className='wrap dash';
+ $('#app').innerHTML=`<div class="dash-head"><div><h1>${admin?'لوحة المدير':'شغل النهارده'}</h1><p>${esc(u.name)} · كود ${esc(u.code)}</p></div></div>
+ <nav class="side-nav" aria-label="أقسام اللوحة">
+  <button data-tab="today" ${stTab==='today'?'aria-current="page"':''}>تسجيل إجراء</button>
+  <button data-tab="clients" ${stTab==='clients'?'aria-current="page"':''}>${admin?'كل العملاء':'عملائي'}</button>
+  ${admin?`<button data-tab="book" ${stTab==='book'?'aria-current="page"':''}>الحجوزات</button>`:''}
+ </nav>
+ <div class="grid">
+  <div class="panel c4 stat"><b>${myClients.length}</b><span>${admin?'عميل في المكتب':'عميل معاك'}</span></div>
+  <div class="panel c4 stat red"><b>${myClients.filter(c=>c.st==='late').length}</b><span>ملف متأخر</span></div>
+  <div class="panel c4 stat"><b>${todayMin}</b><span>دقيقة شغل متسجلة النهارده</span></div>
+  <div class="c12" id="tab"></div>
+ </div>`;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stTab=b.dataset.tab;staffView()});
+ const T=$('#tab');
+ if(stTab==='today'){
+  T.innerHTML=`<div class="grid"><section class="panel c5" aria-labelledby="h-lg"><h2 id="h-lg">سجّل إجراء</h2><form id="lf">
+   <div class="field"><label for="lc">العميل</label><select id="lc" required>${myClients.map(c=>`<option value="${esc(c.code)}">${esc(c.code)} – ${esc(c.name)}</option>`).join('')}</select></div>
+   <div class="field"><label for="la">الإجراء</label><input id="la" required placeholder="مثال: مراجعة فواتير مشتريات الشهر"></div>
+   <div class="row2"><div class="field"><label for="ld">التاريخ</label><input id="ld" type="date" value="${today()}" required></div>
+   <div class="field"><label for="lm">المدة بالدقايق</label><input id="lm" type="number" min="5" step="5" value="30" required></div></div>
+   <p class="err" id="ler" role="alert"></p><button class="btn full" type="submit">سجّل الإجراء</button></form></section>
+   <section class="panel c7" aria-labelledby="h-lo"><h2 id="h-lo">${admin?'سجل الفريق':'سجلك'}</h2>
+   ${logs.length?`<table class="t"><thead><tr><th>التاريخ</th>${admin?'<th>الموظف</th>':''}<th>العميل</th><th>الإجراء</th><th class="hide-m">دقيقة</th></tr></thead><tbody>${logs.map(l=>`<tr><td style="white-space:nowrap">${fmt(l.date)}</td>${admin?`<td>${esc(l.emp)}</td>`:''}<td>${esc(l.client)}</td><td>${esc(l.act)}</td><td class="hide-m">${esc(l.min)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">لسه مفيش إجراءات متسجلة.</p>'}
+   </section></div>`;
+  $('#lf').onsubmit=e=>{e.preventDefault();const a=$('#la').value.trim();if(!a||!$('#lc').value){$('#ler').textContent='اختار العميل واكتب الإجراء.';return}
+   DB.logs.push({date:$('#ld').value,emp:u.code,client:$('#lc').value,act:a,min:+$('#lm').value||0});save();toast('اتسجل الإجراء');staffView()};
+ }else if(stTab==='clients'){
+  T.innerHTML=`<section class="panel"><h2>${admin?'كل العملاء':'عملائي'}</h2><table class="t"><thead><tr><th>الكود</th><th>العميل</th><th class="hide-m">الخدمة الحالية</th>${admin?'<th>المسؤول</th>':''}<th>الحالة</th></tr></thead><tbody>
+   ${myClients.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td class="hide-m">${esc(c.svc)}</td>${admin?`<td><select data-emp="${esc(c.code)}" aria-label="الموظف المسؤول عن ${esc(c.name)}" style="font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px"><option ${c.emp==='E-07'?'selected':''}>E-07</option><option ${c.emp==='E-09'?'selected':''}>E-09</option><option ${c.emp==='—'?'selected':''}>—</option></select></td>`:''}<td><span class="badge ${c.st}">${c.st==='ok'?'تمام':c.st==='late'?'متأخر':'جاري'}</span></td></tr>`).join('')}
+   </tbody></table></section>`;
+  document.querySelectorAll('[data-emp]').forEach(s=>s.onchange=()=>{DB.clients.find(c=>c.code===s.dataset.emp).emp=s.value;save();toast('اتغير المسؤول')});
+ }else{
+  T.innerHTML=`<section class="panel"><h2>الحجوزات</h2>${DB.bookings.length?`<table class="t"><thead><tr><th>العميل</th><th>الخدمة</th><th>الميعاد</th><th class="hide-m">السؤال</th></tr></thead><tbody>${DB.bookings.map(b=>`<tr><td>${esc(b.code)}</td><td>${esc(b.svc)}</td><td>${fmt(b.day)} – ${esc(b.slot)}</td><td class="hide-m">${esc(b.q||'—')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">مفيش حجوزات لسه. أول ما عميل يحجز من بوابته هتظهر هنا.</p>'}</section>`;
+ }
+}
+
+/* ---------- router ---------- */
+function go(r){location.hash=r}
+function route(){
+ const r=(location.hash||'#login').slice(1);
+ window.scrollTo(0,0);
+ header();
+ const u=me();
+ if(r==='client')return u?clientView():go('login');
+ if(r==='staff')return u?staffView():go('login');
+ if(u&&(r==='login'||r==='register'))return go(u.role==='client'?'client':'staff');
+ authView(r);
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body></html>

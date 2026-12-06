@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHTC | تحويل المنشأة الفردية لشركة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: حازم ورسمي، صوت مكتب محاسب قانوني بيحمي المستثمر
+   IDEA: ملف رسمي بيتقفل خطوة بخطوة، أختام وخانات وعلامة صح
+   PICTURE: الأداة نفسها: معالج من ٤ محطات والنتيجة كبيرة
+   COLOUR and TYPE: ألوان لوجو AHTC: أسود وأحمر #BA151C على أبيض، خط Cairo
+   LAYOUT: هيدر أسود باللوجو، شريط محطات، لوحة عمل واحدة، فوتر تواصل */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0f);--panel:light-dark(#f5f5f4,#18181a);--ink:light-dark(#111111,#f2f2f2);
+--muted:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e2e2e0,#2c2c2f);--red:#BA151C;--red2:light-dark(#BA151C,#e0353c);
+--black:#0b0b0b;--ok:light-dark(#1d7a3a,#4cc274);--warn:light-dark(#a15c00,#f0a83a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Cairo',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}
+button,input,select{font:inherit}
+.top{background:var(--black);color:#fff;padding:18px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;height:64px;display:flex;align-items:center}
+.logo img{height:52px;display:block}
+.who{font-size:14px;color:#cfcfcf;line-height:1.5}
+.who b{color:#fff;font-size:16px}
+.hero{padding:26px 0 22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.2;margin:0;font-weight:900;text-wrap:balance}
+.hero h1 span{border-bottom:5px solid var(--red)}
+.hero p{color:#cfcfcf;margin:12px 0 0;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{border:1px solid #333;border-top:3px solid var(--red);padding:10px 12px;border-radius:8px;font-size:13px;color:#cfcfcf;line-height:1.5}
+.facts b{display:block;color:#fff;font-size:17px}
+.law{display:inline-block;margin-top:14px;font-size:13px;background:var(--red);color:#fff;padding:4px 12px;border-radius:6px;font-weight:700}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:6px}
+nav button{flex:none;background:transparent;color:#bdbdbd;border:0;border-bottom:4px solid transparent;padding:12px 16px;cursor:pointer;font-weight:700;font-size:16px;min-height:48px;display:flex;align-items:center;gap:8px}
+nav button i{font-style:normal;background:#2a2a2a;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+nav button[aria-selected=true]{color:#fff;border-color:var(--red)}
+nav button[aria-selected=true] i{background:var(--red)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+main{padding:28px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+section[hidden]{display:none}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 4px;line-height:1.3}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.q p{margin:0 0 10px;font-weight:700}
+.q small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.opt[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
+:root[data-theme=dark] .opt[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.result{position:sticky;top:16px;background:var(--black);color:#fff;border-radius:14px;padding:22px;border-top:6px solid var(--red)}
+.result .big{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.1}
+.meter{height:12px;background:#2a2a2a;border-radius:20px;overflow:hidden;margin:14px 0}
+.meter span{display:block;height:100%;background:var(--red);transition:width .4s}
+.result ul{padding-inline-start:18px;margin:10px 0;color:#ddd;font-size:15px}
+.result li{margin-bottom:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 18px;min-height:48px;border:0;cursor:pointer}
+.cta.ghost{background:transparent;border:1.5px solid #555}
+.phone{font-size:14px;color:#bbb;margin-top:8px;direction:ltr;text-align:right}
+.group{margin-bottom:22px}
+.group h3{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.group h3 small{color:var(--muted);font-weight:600;font-size:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:4px}
+.chk b{display:block}
+.chk span{color:var(--muted);font-size:14px;line-height:1.6}
+.chk:has(input:checked){background:var(--panel)}
+.chk:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--red)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700}
+.field input,.field select{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;min-height:46px;font-size:16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .d{font-weight:900;font-size:17px;white-space:nowrap;color:var(--red2)}
+.tl .d small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:14px}
+.tl li.off{opacity:.45}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.money{background:var(--panel);border-radius:12px;padding:16px;margin-top:22px}
+.money .big{font-size:clamp(26px,4vw,36px);font-weight:900;color:var(--red2)}
+.alert{border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:8px}
+.alert.ok{background:light-dark(#e8f5ec,#12291a);color:var(--ok)}
+.alert.bad{background:light-dark(#fdeaea,#2c1213);color:var(--red2)}
+.search{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:16px;min-height:48px;margin-bottom:16px}
+.art{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg);overflow:hidden}
+.art summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.art summary::-webkit-details-marker{display:none}
+.tag{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;flex:none}
+.tag.n{background:var(--red);color:#fff}
+.tag.s{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.art .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+blockquote{margin:12px 0;padding:10px 14px;border-inline-start:4px solid var(--red);background:var(--panel);border-radius:6px;font-weight:600}
+.art ol,.art ul{padding-inline-start:20px}
+.art ol blockquote{display:inline;margin:0;padding:1px 6px;border:0;border-radius:4px}
+.art li{margin-bottom:10px}
+.src{font-size:13px;color:var(--muted)}
+.banner{border:1.5px dashed var(--red2);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+footer{background:var(--black);color:#cfcfcf;padding:28px max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14px}
+footer b{color:#fff;display:block;margin-bottom:4px}
+footer .n{direction:ltr;text-align:right;color:#fff;font-weight:800;font-size:17px}
+.disc{grid-column:1/-1;border-top:1px solid #2a2a2a;padding-top:14px;font-size:12.5px;color:#9a9a9a}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.result{position:static}footer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.who{display:none}}
+@media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><img src="data:image/jpeg;base64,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" alt="AHTC أحمد هنداوي محاسب وخبير ضرائب"></div>
+    <div class="who"><b>د. أحمد هنداوي</b><br>محاسب قانوني وخبير ضرائب · مراقب شركات مساهمة</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>حوّل منشأتك الفردية <span>لشركة</span> بنفس رقم السجل التجاري</h1>
+      <p>برنامج AHTC بيعرّفك منشأتك تنفع تتحول ولا لأ، ويجهز معاك ملف المستندات، ويحسب لك مواعيد الهيئة، وفيه نصوص القرار كلها في مكان واحد.</p>
+      <span class="law">قرار وزير الاستثمار ٤٥٧ لسنة ٢٠٢٦ · المادة ٢٩٩ · الملحق ٦</span>
+    </div>
+    <div class="facts">
+      <div><b>بدون تصفية</b>المنشأة بتكمّل بأصولها والتزاماتها</div>
+      <div><b>نفس الرقم</b>نفس النشاط والعنوان ورقم السجل</div>
+      <div><b>ذمة مستقلة</b>ذمة الشركة منفصلة عن ذمتك</div>
+    </div>
+  </div>
+  <nav role="tablist" aria-label="أقسام البرنامج">
+    <button role="tab" id="t-elig" aria-controls="elig" aria-selected="true"><i>١</i>اختبار الأهلية</button>
+    <button role="tab" id="t-docs" aria-controls="docs" aria-selected="false"><i>٢</i>ملف المستندات</button>
+    <button role="tab" id="t-calc" aria-controls="calc" aria-selected="false"><i>٣</i>حاسبة المواعيد</button>
+    <button role="tab" id="t-law" aria-controls="law" aria-selected="false"><i>٤</i>نصوص القرار</button>
+  </nav>
+</header>
+
+<main>
+  <section id="elig" role="tabpanel" aria-labelledby="t-elig">
+    <h2>منشأتك جاهزة تتحول؟</h2>
+    <p class="sub">جاوب على الأسئلة دي، والنتيجة بتتحسب قدامك وبتقولك إيه اللي ناقص.</p>
+    <div class="grid2">
+      <div id="qs"></div>
+      <aside class="result" aria-live="polite">
+        <div style="font-size:14px;color:#bbb">نتيجة منشأتك</div>
+        <div class="big" id="rTitle">ابدأ الإجابة</div>
+        <div class="meter"><span id="rBar" style="width:0%"></span></div>
+        <div id="rText" style="color:#ddd">جاوب على الأسئلة وهنقولك منشأتك واقفة فين.</div>
+        <ul id="rList"></ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="cta" id="wa" href="https://wa.me/201000750078" target="_blank" rel="noopener">ابعت نتيجتك لمكتب AHTC على واتساب</a>
+          <button class="cta ghost" id="goDocs">جهّز ملف المستندات ←</button>
+        </div>
+        <div class="phone">01000750078 · 01003233376</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="docs" role="tabpanel" aria-labelledby="t-docs" hidden>
+    <h2>ملف التحويل: علّم على اللي جهزته</h2>
+    <p class="sub">القائمة بتتغير حسب الشكل القانوني اللي اخترته، والعلامات بتفضل محفوظة على جهازك.</p>
+    <div class="grid2">
+      <div>
+        <div class="field">
+          <label for="form">الشكل القانوني المطلوب</label>
+          <select id="form">
+            <option value="llc">شركة ذات مسؤولية محدودة</option>
+            <option value="jsc">شركة مساهمة</option>
+            <option value="lps">شركة توصية بالأسهم</option>
+            <option value="opc">شركة الشخص الواحد</option>
+          </select>
+        </div>
+        <div id="dl"></div>
+      </div>
+      <aside class="result">
+        <div style="font-size:14px;color:#bbb">جاهزية الملف</div>
+        <div class="big" id="dPct">٠٪</div>
+        <div class="meter"><span id="dBar" style="width:0%"></span></div>
+        <div id="dLeft" style="color:#ddd"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <a class="cta" id="waDocs" href="https://wa.me/201000750078" target="_blank" rel="noopener">AHTC تجهز لك الناقص</a>
+          <button class="cta ghost" id="reset">ابدأ من جديد</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="calc" role="tabpanel" aria-labelledby="t-calc" hidden>
+    <h2>مواعيد ملفك عند الهيئة</h2>
+    <p class="sub">حط تاريخ تقديم الملف كامل، والبرنامج يطلع لك أقصى تاريخ لكل خطوة طبقًا للمواعيد المقررة.</p>
+    <div class="grid2">
+      <div>
+        <div class="field"><label for="sub">تاريخ تقديم الملف كامل للهيئة</label><input type="date" id="sub"></div>
+        <div class="field"><label>طريقة التقييم</label>
+          <div class="seg"><button class="opt" data-m="market" aria-pressed="true">سوقية</button><button class="opt" data-m="book" aria-pressed="false">دفترية</button></div>
+        </div>
+        <div class="field"><label for="fp">تاريخ المركز المالي (أساس التقييم)</label><input type="date" id="fp"></div>
+        <div id="fpMsg"></div>
+        <div class="money">
+          <b>صافي الأصول المنتقلة للشركة</b>
+          <div class="field" style="margin-top:10px"><label for="as">قيمة الأصول في تقرير التقييم (جنيه)</label><input id="as" inputmode="numeric" value="3000000"></div>
+          <div class="field"><label for="li">الالتزامات اللي هتنتقل بموافقة الدائنين (جنيه)</label><input id="li" inputmode="numeric" value="600000"></div>
+          <div class="big" id="net"></div>
+          <div class="note">مثال توضيحي، غيّر الأرقام بأرقام منشأتك. رأس المال والحصص بيتحددوا في ملف التأسيس على أساس التقييم المقبول.</div>
+        </div>
+      </div>
+      <div>
+        <ol class="tl" id="tl"></ol>
+        <p class="note">أيام العمل محسوبة من الأحد للخميس، ومن غير الإجازات الرسمية. المواعيد دي حدود قصوى على الهيئة واللجنة، والتواريخ الفعلية ممكن تختلف.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="law" role="tabpanel" aria-labelledby="t-law" hidden>
+    <h2>نصوص القرار والمواد</h2>
+    <p class="sub">كل مادة ليها علامة: <span class="tag n">نص</span> يعني منقول بألفاظ القرار، و<span class="tag s">ملخص</span> يعني مضمون الحكم بصياغة المكتب.</p>
+    <div class="banner"><b>مهم:</b> القرار منشور في الوقائع المصرية العدد ٢٦٣ (تابع) بتاريخ ٢٥ نوفمبر ٢٠٢٦، ومعمول بيه من ٢٦ نوفمبر ٢٠٢٦. العبارات بين «» منقولة من القرار كما وردت في تحليل مكتب AMR للمحاماة. والأجزاء المعلّمة «ملخص» هتتبدل بالنص الحرفي من العدد الرسمي.</div>
+    <input class="search" id="q" type="search" placeholder="ابحث في النصوص: دائنين، تقييم، سجل تجاري…" aria-label="بحث في النصوص">
+    <div id="arts"></div>
+  </section>
+</main>
+
+<footer>
+  <div><b>مكتب AHTC، د. أحمد هنداوي</b>محاسب قانوني وخبير ضرائب · مراقب شركات مساهمة · معتمد لدى الهيئة العامة للرقابة المالية</div>
+  <div><b>تواصل وواتساب</b><div class="n">01000750078</div><div class="n">01003233376</div><a href="https://facebook.com/Ahmedhendawy9090" target="_blank" rel="noopener">facebook.com/Ahmedhendawy9090</a></div>
+  <div><b>فروعنا</b>المركز الرئيسي: ١ برج النصر، اللبيني، فيصل، الجيزة<br>فرع العياط: طريق مصر أسيوط الزراعي، القطوري<br>فرع الشروق: المجاورة الثانية، الشروق ٢</div>
+  <div class="disc">البرنامج للتوعية والاسترشاد، ومش بديل عن الاستشارة. العبرة بالنص المنشور في الوقائع المصرية وبتعليمات الهيئة العامة للاستثمار والسجل التجاري وقت التقديم.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ar=n=>Number(n).toLocaleString('ar-EG');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* tabs */
+const tabs=$$('nav button');
+function show(id){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).hidden=!on});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo({top:0})}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.getAttribute('aria-controls'))));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['elig','docs','calc','law'].includes(h))show(h)});
+$('#goDocs').addEventListener('click',()=>show('docs'));
+
+/* eligibility */
+const Q=[
+ {id:'reg',t:'المنشأة مقيدة في السجل التجاري باسمك أنت؟',h:'الطلب بيقدمه صاحب المنشأة الثابت اسمه في السجل.',fix:'لازم الطلب يتقدم من صاحب المنشأة المقيد اسمه في السجل التجاري.',must:1},
+ {id:'same',t:'الشركة هتكمّل نفس النشاط وعلى نفس العنوان؟',h:'شرط أساسي لاستمرار الكيان.',fix:'الشركة لازم تكمل نفس النشاط ونفس العنوان، وأي تغيير يتعمل بعد التحويل.',must:1},
+ {id:'debt',t:'ديون المنشأة متسددة، أو الدائنين موافقين على انتقالها للشركة؟',h:'من غير ده التحويل ما بيتمش.',fix:'لازم تسدد الديون السابقة أو تجيب موافقة كتابية من كل دائن على انتقال دينه للشركة.',must:1},
+ {id:'fp',t:'عندك مركز مالي معتمد بتقرير مراقب حسابات، عمره أقل من ١٢ شهر؟',h:'المدة من تاريخه لتقديم الطلب ما تزيدش عن ١٢ شهر.',fix:'محتاج مركز مالي معتمد بتقرير مراقب حسابات في تاريخ التقييم (AHTC تقدر تجهزه).'},
+ {id:'tax',t:'موقفك الضريبي والتأميني سليم ومفيش ملفات معلّقة؟',h:'مراقب الحسابات بيقدم تقرير عن الموقف في تاريخ تغيير الشكل.',fix:'لازم تقرير مراقب حسابات عن الموقف الضريبي والتأميني، ويُفضل تسوية أي ملفات معلّقة قبل التقديم.'},
+ {id:'val',t:'اتفقت مع خبير تقييم مقيد في سجل الهيئة؟',h:'التقييم سوقي أو دفتري، ويعدّه خبير مقيد أو ذو خبرة تحددها الهيئة.',fix:'محتاج تقرير تقييم من خبير مقيد في سجل الهيئة.'},
+ {id:'lic',t:'عقد الإيجار والتراخيص بتسمح بالنقل، أو عرفت إجراءات نقلها؟',h:'التحويل ما بيخلّش بشروط العقود والتراخيص.',fix:'راجع شروط عقد الإيجار والتراخيص وخلّص موافقات نقلها للشركة.'}
+];
+const A=store.get('ahtc_elig',{});
+function renderQ(){$('#qs').innerHTML=Q.map((q,i)=>`<div class="q"><p>${ar(i+1)}. ${q.t}<small>${q.h}</small></p><div class="opts">${['yes','no','unk'].map(v=>`<button class="opt" data-q="${q.id}" data-v="${v}" aria-pressed="${A[q.id]===v}">${{yes:'أيوه',no:'لأ',unk:'مش متأكد'}[v]}</button>`).join('')}</div></div>`).join('')}
+function evalQ(){
+ const done=Q.filter(q=>A[q.id]).length, yes=Q.filter(q=>A[q.id]==='yes').length;
+ const blocks=Q.filter(q=>q.must&&A[q.id]==='no'), gaps=Q.filter(q=>A[q.id]&&A[q.id]!=='yes');
+ $('#rBar').style.width=(yes/Q.length*100)+'%';
+ let title,text;
+ if(!done){title='ابدأ الإجابة';text='جاوب على الأسئلة وهنقولك منشأتك واقفة فين.'}
+ else if(blocks.length){title='محتاج تظبيط الأول';text='فيه شرط أساسي مش متحقق لسه. ده يتحل قبل تقديم الطلب:'}
+ else if(yes===Q.length){title='جاهز للتقديم ✔';text='منشأتك مستوفية الأساسيات. الخطوة الجاية تجهيز ملف المستندات.'}
+ else if(done<Q.length){title=`${ar(yes)} من ${ar(Q.length)} جاهز`;text='كمّل الإجابة. اللي ناقص لحد دلوقتي:'}
+ else{title='قريب من الجاهزية';text='منشأتك تنفع تتحول، بس فيه حاجات تتجهز الأول:'}
+ $('#rTitle').textContent=title;$('#rText').textContent=text;
+ $('#rList').innerHTML=(blocks.length?blocks:gaps).map(q=>`<li>${q.fix}</li>`).join('');
+ const msg=`السلام عليكم، استخدمت برنامج AHTC لتحويل المنشأة الفردية لشركة.\nالنتيجة: ${title}\n`+gaps.map(q=>'- '+q.t+' ('+({no:'لأ',unk:'مش متأكد'}[A[q.id]])+')').join('\n')+'\nمحتاج استشارة.';
+ $('#wa').href='https://wa.me/201000750078?text='+encodeURIComponent(msg);
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;A[b.dataset.q]=b.dataset.v;store.set('ahtc_elig',A);$$(`.opt[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));evalQ()});
+renderQ();evalQ();
+
+/* documents */
+const D=[
+ {g:'الطلب',items:[
+  {id:'req',t:'طلب التحويل مختوم بخاتم المنشأة',d:'باسم صاحب المنشأة الثابت في السجل، ومحدد فيه الشكل القانوني وتاريخ التقييم وطريقته.'},
+  {id:'disc',t:'إقرار الإفصاح عن التصرفات في الأصول',d:'عن أي تصرف من تاريخ التقييم لحد قرار لجنة التحقق.'},
+  {id:'cur',t:'بيان معالجة الحساب الجاري الدائن (لو موجود)',d:'حسب طبيعة المنشأة.'}]},
+ {g:'التقييم والمركز المالي',items:[
+  {id:'valr',t:'تقرير التقييم',d:'من خبير مقيد في السجل المعد بالهيئة أو ذو خبرة تحددها الهيئة.'},
+  {id:'fpr',t:'المركز المالي المعتمد',d:'في تاريخ التقييم، ومعاه تقرير مراقب الحسابات، وعمره ما يزيدش عن ١٢ شهر وقت التقديم.'}]},
+ {g:'الهوية والموقف',items:[
+  {id:'cr',t:'مستخرج سجل تجاري حديث',d:''},
+  {id:'tc',t:'صورة البطاقة الضريبية',d:''},
+  {id:'taxr',t:'تقرير مراقب الحسابات عن الموقف الضريبي والتأميني',d:'في تاريخ تغيير الشكل.'}]},
+ {g:'الديون والدائنين',items:[
+  {id:'pay',t:'مخالصات أو مستندات سداد الالتزامات',d:'كل التزام قصاده مستند فيه الدائن والمبلغ والرصيد.'},
+  {id:'cons',t:'موافقات الدائنين على انتقال الديون',d:'لكل دين هيفضل قائم: محدد فيها الالتزام والشركة اللي هيتنقل لها.'},
+  {id:'nodebt',t:'تقرير مراقب الحسابات بعدم وجود ديون أخرى',d:'غير اللي في مستندات السداد والموافقات.'}]},
+ {g:'الرسوم والعقود',items:[
+  {id:'fee',t:'إيصال سداد مقابل أداء الخدمة',d:''},
+  {id:'lic',t:'موافقات نقل العقود والتراخيص',d:'عقد الإيجار والتراخيص والعقود القائمة حسب شروط كل واحد.'}]},
+ {g:'بعد موافقة الهيئة',items:[
+  {id:'appr',t:'موافقة هيئة الاستثمار على التحويل',d:''},
+  {id:'fra',t:'موافقة الرقابة المالية على إصدار الأسهم',d:'مقابل أصول المنشأة وحقوقها المالية.',only:['jsc','lps']},
+  {id:'moa',t:'عقد التأسيس وتوثيق الحصص',d:'حسب شروط الشكل المختار.',only:['llc','opc']},
+  {id:'tin',t:'الرقم الضريبي للكيان الجديد',d:''},
+  {id:'keep',t:'طلب الاحتفاظ برقم السجل التجاري',d:'لمكتب السجل، ومعاه موافقة الهيئة والرقم الضريبي الجديد (وموافقة الرقابة المالية لو مساهمة أو توصية بالأسهم).'}]}
+];
+const C=store.get('ahtc_docs',{});
+$('#form').value=store.get('ahtc_form','llc');
+function renderD(){
+ const f=$('#form').value;
+ const groups=D.map(g=>({...g,items:g.items.filter(i=>!i.only||i.only.includes(f))}));
+ $('#dl').innerHTML=groups.map(g=>`<div class="group"><h3>${g.g}<small>${ar(g.items.filter(i=>C[i.id]).length)}/${ar(g.items.length)}</small></h3>${g.items.map(i=>`<label class="chk"><input type="checkbox" data-id="${i.id}" ${C[i.id]?'checked':''}><div><b>${i.t}</b>${i.d?`<span>${i.d}</span>`:''}</div></label>`).join('')}</div>`).join('');
+ const all=groups.flatMap(g=>g.items), got=all.filter(i=>C[i.id]).length, p=Math.round(got/all.length*100);
+ $('#dPct').textContent=ar(p)+'٪';$('#dBar').style.width=p+'%';
+ const miss=all.filter(i=>!C[i.id]);
+ $('#dLeft').textContent=miss.length?`فاضل ${ar(miss.length)} مستند. أول اللي ناقص: ${miss.slice(0,3).map(i=>i.t).join('، ')}.`:'الملف كامل. راجعه مع مراقب الحسابات قبل التقديم.';
+ $('#waDocs').href='https://wa.me/201000750078?text='+encodeURIComponent('السلام عليكم، محتاج AHTC تجهز لي باقي ملف التحويل:\n'+miss.map(i=>'- '+i.t).join('\n'));
+}
+$('#dl').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;C[c.dataset.id]=c.checked;store.set('ahtc_docs',C);renderD()});
+$('#form').addEventListener('change',()=>{store.set('ahtc_form',$('#form').value);renderD()});
+$('#reset').addEventListener('click',()=>{for(const k in C)delete C[k];store.set('ahtc_docs',C);renderD()});
+renderD();
+
+/* calculator */
+let method='market';
+const today=new Date();today.setHours(12,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+$('#sub').value=iso(today);
+const fpd=new Date(today);fpd.setMonth(fpd.getMonth()-3);$('#fp').value=iso(fpd);
+const isWork=d=>d.getDay()!==5&&d.getDay()!==6;
+function addWork(d,n){const x=new Date(d);let k=0;while(k<n){x.setDate(x.getDate()+1);if(isWork(x))k++}return x}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+const fmt=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+function calc(){
+ const s=new Date($('#sub').value+'T12:00:00');if(isNaN(s))return;
+ const ref=addWork(s,1), memo=addDays(ref,7), insp=addWork(ref,3), inspR=addWork(insp,2), notes=addDays(ref,14), notif=addWork(notes,1), reply=addDays(notif,7);
+ const rows=[
+  [s,'تقديم الملف كامل','للهيئة العامة للاستثمار والمناطق الحرة.'],
+  [ref,'إحالة الطلب للجنة التحقق','خلال يوم عمل واحد من التقديم، للجنة المشكّلة طبقًا للمادة ٢٥ من القانون.'],
+  [memo,'مذكرة الهيئة برأيها في التقييم','أسبوع بحد أقصى من ورود التقرير.'],
+  [insp,'آخر ميعاد لطلب المعاينة','في التقييم السوقي بس، خلال ٣ أيام عمل من الإحالة.',method!=='market'],
+  [inspR,'تقرير المعاينة','خلال يومين عمل من طلبها.',method!=='market'],
+  [notes,'محضر اللجنة بالملاحظات','خلال أسبوعين من الإحالة لو فيه ملاحظات.'],
+  [notif,'إخطارك بالملاحظات','في يوم العمل التالي للاجتماع.'],
+  [reply,'آخر ميعاد لردّك','أسبوع من مخاطبتك لتعديل التقرير أو الرد، ولك تطلب مهلة كتابةً.']
+ ];
+ $('#tl').innerHTML=rows.map(([d,t,x,off])=>`<li class="${off?'off':''}"><div class="d">${off?'لا ينطبق':fmt(d)}<small>${off?'تقييم دفتري: مراجعة مكتبية':d.toLocaleDateString('ar-EG')}</small></div><div><b>${t}</b><span>${x}</span></div></li>`).join('');
+ const f=new Date($('#fp').value+'T12:00:00');
+ if(!isNaN(f)){const lim=new Date(f);lim.setMonth(lim.getMonth()+12);
+  $('#fpMsg').innerHTML=s<=lim?`<div class="alert ok">المركز المالي صالح. آخر يوم تقدم فيه على أساسه: ${fmt(lim)} ${lim.toLocaleDateString('ar-EG')}</div>`:`<div class="alert bad">المركز المالي أقدم من ١٢ شهر وقت التقديم. محتاج مركز مالي أحدث.</div>`}
+ const n=v=>Number(String(v).replace(/[^\d.]/g,''))||0, net=n($('#as').value)-n($('#li').value);
+ $('#net').textContent=ar(net)+' جنيه';
+}
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{method=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+['#sub','#fp','#as','#li'].forEach(s=>$(s).addEventListener('input',calc));
+calc();
+
+/* law library */
+const L=[
+ {t:'المادة ٢٩٩ (الفقرة الخامسة): حق التحويل',k:'n',b:`<blockquote>«لصاحب المنشأة الفردية طلب تحويلها إلى أي شكل من أشكال الشركات الخاضعة للقانون رقم ١٥٩ لسنة ١٩٨١»</blockquote><blockquote>«مع إمكانية الاحتفاظ بذات رقم السجل التجاري للمنشأة الفردية»</blockquote><p>قبل التعديل كانت المادة ٢٩٩ بتنظم بس تغيير الشكل بين شركات التوصية بالأسهم وذات المسئولية المحدودة والمساهمة. القرار ٤٥٧ ضاف مسار المنشأة الفردية.</p>`},
+ {t:'البند ٦ من الفصل الثاني بالملحق ٦: الضوابط الستة',k:'n',b:`<ol>
+  <li><b>الطلب:</b> <blockquote>«تقديم طلب معتمد من صاحب المنشأة الثابت اسمه بالسجل التجاري ومختوم بخاتم المنشأة»</blockquote></li>
+  <li><b>الديون:</b> سداد المديونيات السابقة، أو <blockquote>«موافقة الدائنين على انتقال هذه المديونيات والالتزامات إلى الشركة الجديدة»</blockquote> مع تقرير مراقب حسابات بعدم وجود مديونيات أخرى.</li>
+  <li><b>الاستمرارية:</b> الكيان الجديد يستمر في <blockquote>«ذات نشاط المنشأة الفردية وعلى ذات عنوانها»</blockquote></li>
+  <li><b>فحص الهيئة:</b> الهيئة تفحص الطلب طبقًا لإجراءات الفصل الثاني. وفي المساهمة والتوصية بالأسهم يتقدم للرقابة المالية لإصدار أسهم <blockquote>«مقابل الأصول والحقوق المالية للمنشأة الفردية»</blockquote></li>
+  <li><b>السجل التجاري:</b> طلب الاحتفاظ بذات الرقم، مرفق به موافقة الهيئة و<blockquote>«الرقم الضريبي للكيان القانوني الجديد للمنشأة»</blockquote> وموافقة الرقابة المالية عند الانطباق.</li>
+  <li><b>العقود والتراخيص:</b> التحويل يتم <blockquote>«دون الإخلال بما تتضمنه العقود وشروط التراخيص من إجراءات لنقلها إلى الشركة الجديدة»</blockquote></li></ol>`},
+ {t:'مستندات الطلب (الفصل الثاني، أولًا وثانيًا ٦/أ)',k:'s',b:`<ul><li>تقرير تقييم من خبير مقيد في السجل المعد بالهيئة أو ذو خبرة تحددها الهيئة.</li><li>مركز مالي في تاريخ التقييم معتمد بتقرير مراقب الحسابات، ولا يزيد الفاصل بينه وبين تقديم الطلب على ١٢ شهرًا.</li><li>مستخرج سجل تجاري حديث وصورة البطاقة الضريبية.</li><li>تقرير مراقب الحسابات عن الموقف الضريبي والتأميني في تاريخ تغيير الشكل.</li><li>إيصال سداد مقابل أداء الخدمة.</li><li>إقرار بالإفصاح عن التصرفات في الأصول بين تاريخ التقييم وقرار لجنة التحقق.</li></ul><p>البند ٦/أ يحيل لمستندات البنود ٢ و٣ و٥ و٦ و٧ من «أولًا» بما يلائم طبيعة المنشأة الفردية.</p>`},
+ {t:'مواعيد الفحص ولجنة التحقق (المادة ٢٥ من القانون)',k:'s',b:`<ul><li>إحالة الطلب للجنة المنصوص عليها في المادة ٢٥ من القانون خلال <b>يوم عمل واحد</b> من التقديم مستوفيًا.</li><li>مذكرة الإدارة المختصة برأيها في التقييم خلال <b>أسبوع</b> على الأكثر.</li><li>التقييم السوقي: طلب معاينة خلال <b>٣ أيام عمل</b> من الإحالة، والتقرير خلال <b>يومي عمل</b>. التقييم الدفتري: مراجعة مكتبية.</li><li>ملاحظات اللجنة التفصيلية خلال <b>أسبوعين</b> من الإحالة، والإخطار في يوم العمل التالي.</li><li>مقدم الطلب له <b>أسبوع</b> للرد أو التعديل، أو يطلب مهلة كتابة.</li></ul><p>ووفق المادة ٢٧ المعدلة، تقدم اللجنة تقريرها خلال ٣٠ يومًا من الإحالة قابلة للمد بحد أقصى ٣٠ يومًا أخرى.</p>`},
+ {t:'إصدار الأسهم والتأسيس والقيد (ثانيًا ٦/هـ–و)',k:'s',b:`<ul><li><b>مساهمة أو توصية بالأسهم:</b> طلب للهيئة العامة للرقابة المالية لإصدار أسهم مقابل أصول المنشأة وحقوقها المالية، وموافقتها تُرفق بطلب الاحتفاظ برقم السجل.</li><li><b>ذات مسؤولية محدودة / شخص واحد:</b> استكمال عقد التأسيس وتوثيق الحصص، ومسار إصدار الأسهم لا ينطبق.</li><li>استخراج رقم ضريبي للكيان الجديد وتحديث ملفات النشاط لدى الجهات المختصة.</li><li>طلب لمكتب السجل التجاري للاحتفاظ بذات الرقم.</li></ul>`},
+ {t:'بيانات النشر والنفاذ',k:'s',b:`<p>قرار وزير الاستثمار والتجارة الخارجية رقم ٤٥٧ لسنة ٢٠٢٦ بتعديل بعض أحكام اللائحة التنفيذية للقانون ١٥٩ لسنة ١٩٨١ (الصادرة بالقرار ٩٦ لسنة ١٩٨٢). منشور في الوقائع المصرية العدد ٢٦٣ (تابع) في ٢٥ نوفمبر ٢٠٢٦، ويُعمل به من ٢٦ نوفمبر ٢٠٢٦. المادة الأولى منه استبدلت نصوص ٣٤ مادة، منها المادة ٢٩٩.</p>`}
+];
+function renderL(){
+ const q=$('#q').value.trim();
+ const list=L.filter(a=>!q||(a.t+a.b.replace(/<[^>]+>/g,'')).includes(q));
+ $('#arts').innerHTML=list.length?list.map((a,i)=>`<details class="art" ${q||i<2?'open':''}><summary>${a.t}<span class="tag ${a.k}">${a.k==='n'?'نص':'ملخص'}</span></summary><div class="body">${a.b}</div></details>`).join(''):'<p class="sub">مفيش نتيجة. جرّب كلمة تانية.</p>';
+}
+$('#q').addEventListener('input',renderL);renderL();
+
+const h=location.hash.slice(1);if(['docs','calc','law'].includes(h))show(h);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+dist/
+*.zip
+__pycache__/
+og-*.png
+AHTC_*preview*
+launch/
+yt/
+og.html
+shot.py
+build_v1.py
