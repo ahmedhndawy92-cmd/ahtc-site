@@ -383,7 +383,7 @@ a{color:inherit}
 .share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:14px 0;border-block:1px solid var(--line)}
 .share b{font-size:15px;margin-inline-end:6px}
 .prose .share a.sh{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px}
-.sh.fb{background:#1877f2}.sh.wa{background:#1fa855}.sh.li{background:#0a66c2}
+.sh.fb{background:#1877f2}.sh.wa{background:#1fa855}.sh.li{background:#0a66c2}.sh.x{background:#000}.sh.tg{background:#229ED9}.sh.cp{background:#555}.prose .share button.sh{color:#fff;font:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;border:0;cursor:pointer}
 .prose .share:last-of-type{margin-top:36px}
 /* videos */
 .v-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
