@@ -265,21 +265,21 @@ secs = "".join(f"""<section class="sec{' alt' if i%2 else ''}" id="{k}"><div cla
 <div class="n-cards">{"".join(card(n, "md") for n in NEWS if n["cat"]==k)}</div></div></section>""" for i, (k, v) in enumerate(CATS.items()) if any(n["cat"]==k for n in NEWS))
 tabs = '<nav class="cat-tabs wrap" aria-label="الأقسام">' + "".join(f'<a href="#{k}">{v}</a>' for k, v in CATS.items() if any(n["cat"]==k for n in NEWS)) + '</nav>'
 write("/news/", page("/news/", "أخبار الضرائب المصرية اليوم | قرارات وتسهيلات ضريبية – AHTC",
-    "آخر أخبار مصلحة الضرائب المصرية: التسهيلات الضريبية، قانون إنهاء المنازعات، الفاتورة والإيصال الإلكتروني، الضرائب العقارية. ملخص بسيط ويعني إيه ليك، مع رابط المصدر.",
-    page_hero("أخبار الضرائب", "كل خبر ملخص في سطرين، ومعاه «يعني إيه ليك» ورابط المصدر الأصلي.", cr) + tabs + secs + closing(),
+"آخر أخبار مصلحة الضرائب المصرية ووزارة المالية: القرارات والتسهيلات الضريبية، إنهاء المنازعات، الفاتورة والإيصال الإلكتروني، الضرائب العقارية.",
+page_hero("أخبار الضرائب", "آخر أخبار وقرارات مصلحة الضرائب المصرية ووزارة المالية.", cr) + tabs + secs + closing(),
     "/news/", [crumbs(cr)], kw="أخبار الضرائب، مصلحة الضرائب المصرية، التسهيلات الضريبية، إنهاء المنازعات الضريبية"))
 for n in NEWS:
     cr = [("الرئيسية", "/"), ("الأخبار", "/news/"), (n["title"], news_url(n))]
     rel = [m for m in NEWS if m is not n and m["cat"] == n["cat"]][:3] or [m for m in NEWS if m is not n][:3]
-    hero = page_hero(n["title"], None, cr).replace("</h1>", f'</h1><p class="by"><span class="n-cat c-{n["cat"]}">{CATS[n["cat"]]}</span> <time datetime="{n["date"]}">{ar_date(n["date"])}</time></p>', 1)
-    body = hero + f"""<div class="wrap layout"><article class="prose">
-<p class="lead">{esc(n["sum"])}</p>
-<div class="mean"><h2>يعني إيه ليك؟</h2><p>{esc(n["mean"])}</p></div>
-<p class="src">المصدر: <a href="{esc(n["url"])}" rel="noopener nofollow" target="_blank">{esc(n["src"])}</a>. الملخص بصياغة فريق AHTC، والعبرة بالنص الرسمي المنشور.</p>
+    hero = page_hero(n["title"], None, cr).replace("</h1>", f'</h1><p class="by"><span class="n-cat c-{n["cat"]}">{CATS[n["cat"]]}</span> كتب: <a href="/about/">د. أحمد هنداوي</a> · <time datetime="{n["date"]}">{ar_date(n["date"])}</time></p>', 1)
+    _u = quote(BASE + news_url(n), safe=""); _t = quote(n["title"]); paras = "".join("<p>" + esc(p) + "</p>" for p in n.get("body", [])); share = '<div class="share"><b>شارك الخبر</b><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener nofollow">فيسبوك</a><a class="sh wa" href="https://wa.me/?text={t}%20{u}" target="_blank" rel="noopener nofollow">واتساب</a><a class="sh x" href="https://twitter.com/intent/tweet?text={t}&amp;url={u}" target="_blank" rel="noopener nofollow">X</a><a class="sh tg" href="https://t.me/share/url?url={u}&amp;text={t}" target="_blank" rel="noopener nofollow">تليجرام</a><a class="sh li" href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener nofollow">لينكد إن</a><button class="sh cp" type="button" onclick="navigator.clipboard.writeText(location.href);this.textContent=&#39;تم نسخ الرابط&#39;">انسخ الرابط</button></div>'.format(u=_u, t=_t)
+    body = hero + f"""<div class="wrap layout"><article class="prose">{share}
+    <p class="lead">{esc(n["sum"])}</p>{paras}
+    <p class="src">المصدر: <a href="{esc(n["url"])}" rel="noopener nofollow" target="_blank">{esc(n["src"])}</a></p>{share}
 <h2>أخبار ذات صلة</h2><div class="n-rows">{"".join(card(m) for m in rel)}</div>
 </article>{aside(n["title"])}</div>{closing()}"""
     art = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"][:110], "description": n["sum"], "inLanguage": "ar-EG",
-           "datePublished": n["date"], "dateModified": n["date"], "author": {"@type": "Organization", "name": "AHTC", "url": BASE + "/"},
+    "datePublished": n["date"], "dateModified": n["date"], "author": {"@type": "Person", "@id": BASE + "/#person", "name": "د. أحمد هنداوي", "url": BASE + "/about/"},
            "publisher": {"@id": BASE + "/#office"}, "mainEntityOfPage": BASE + news_url(n), "image": BASE + "/img/og.png", "isBasedOn": n["url"]}
     write(news_url(n), page(news_url(n), n["title"] + " | أخبار الضرائب – AHTC", n["sum"][:155], body, "/news/",
           [art, crumbs(cr)], ogtype="article"))
