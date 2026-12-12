@@ -40,7 +40,7 @@ def wa(text=None):
 CSS = open("style.css", encoding="utf-8").read() + PROMO_CSS
 
 NAV = [("/", "الرئيسية"), ("/news/", "الأخبار"), ("/services/", "الخدمات"), ("/tools/", "حاسبات"),
-       ("/articles/", "مقالات"), ("/videos/", "فيديو"), ("/posts/", "منشورات"), ("/about/", "عن د. أحمد"), ("/contact/", "تواصل")]
+       ("/articles/", "مقالات"), ("/feasibility/", "دراسات الجدوى"), ("/videos/", "فيديو"), ("/posts/", "منشورات"), ("/about/", "عن د. أحمد"), ("/contact/", "تواصل")]
 
 def page(path, title, meta, body, active="", schemas=(), kw="", ogtype="website", og="og.png"):
     url = BASE + path
@@ -494,7 +494,7 @@ write("/contact/", page("/contact/", "الفروع والتواصل | مكتب �
     cbody, "/contact/", [org_schema(), crumbs(cr)]))
 
 # program (kept as its own app)
-shutil.copytree("tahweel", OUT + "/tahweel")
+shutil.copytree("tahweel", OUT + "/tahweel"); shutil.copytree("feasibility", OUT + "/feasibility")
 _p = OUT + "/tahweel/index.html"
 _t = open(_p, encoding="utf-8").read()
 _t = re.sub(r"/\* VOICE:.*?\*/\n?", "", _t, count=1, flags=re.S)
