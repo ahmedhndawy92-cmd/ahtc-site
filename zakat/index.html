@@ -369,7 +369,7 @@ const update=async force=>{
  try{const c=JSON.parse(localStorage.getItem('ahtc-gold')||'null');if(!force&&c&&c.day===today&&setP(c,'سعر اليوم'))return}catch(_){}
  $('updTxt').textContent='جارٍ تحديث السعر…';
  let d=null,src='';
- try{d=await getJSON('/api/gold');src='سعر عالمي محوّل للجنيه'}catch(_){}
+ try{d=await getJSON('/api/gold?d='+today);src='سعر عالمي محوّل للجنيه'}catch(_){}
  if(!d||!(d.p24>0)){try{const [x,s,fx]=await Promise.all([getJSON('https://api.gold-api.com/price/XAU'),getJSON('https://api.gold-api.com/price/XAG'),getJSON('https://open.er-api.com/v6/latest/USD')]);
   const egp=fx.rates.EGP,g=x.price/31.1035*egp;d={p24:g,p21:g*.875,pS:s.price/31.1035*egp,t:Date.now()};src='سعر عالمي محوّل للجنيه'}catch(_){d=null}}
  if(d&&setP(d,src)){try{localStorage.setItem('ahtc-gold',JSON.stringify({...d,day:today}))}catch(_){}}
