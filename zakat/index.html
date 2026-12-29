@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الزكاة</title>
+<meta name="x-search" content="حاسبة زكاة عربية بشاشات منفصلة لكل نوع: المال، الذهب والفضة، عروض التجارة، الأسهم، الزروع، الأنعام، المستغلات، الركاز وزكاة الفطر، مع إجمالي ثابت أعلى الشاشة. تضم إقرارًا زكويًا للشركات على نمط اللائحة التنفيذية لجباية الزكاة السعودية 1445هـ، وشرحًا لمصارف الزكاة الثمانية في الفقه الإسلامي. تصميم أسود وأحمر مع تحديث تلقائي لسعر الذهب.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5c5c5c,#b0b0b0);--red:#c8102e;--blk:#111111;--gold:#d9a521;--line:light-dark(#e3e3e3,#333);--card:light-dark(#f6f6f6,#1d1d1d);--soft:light-dark(#fdecef,#3a1218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.25;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+button{font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.bar,.foot,.noprint,.brand{display:none!important}.screen{display:block!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:var(--blk);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo img{height:56px;width:auto;background:#fff;border-radius:10px;padding:4px 8px;display:block}
+.logo small{display:block;font-size:12px;color:#bbb;line-height:1.3}
+@media(max-width:600px){.logo small{display:none}.logo img{height:46px}}
+.tot{margin-inline-start:auto;text-align:start;display:flex;align-items:center;gap:12px}
+.tot .k{font-size:13px;color:#bbb;line-height:1.2}
+.tot b{font:800 clamp(20px,4vw,28px) "Noto Kufi Arabic",sans-serif;color:var(--gold);display:block}
+.tot button{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:44px;padding:6px 14px}
+.brk{background:#1c1c1c;border-top:1px solid #333}
+.brk .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;font-size:14px}
+.brk span{background:#2a2a2a;border-radius:999px;padding:4px 12px}
+.brk span b{color:var(--gold)}
+</style>
+<div class="bar">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="AHTC — الرئيسية">
+   <img src="data:image/webp;base64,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" alt="AHTC — Ahmed Hendawy, Accountant and Tax Expert" width="107" height="70">
+   <span>حاسبة الزكاة<small>د. أحمد هنداوي — محاسب قانوني وخبير ضرائب</small></span>
+  </a>
+  <div class="tot" aria-live="polite"><div><span class="k">إجمالي زكاتك</span><b id="sum">٠ ج.م</b></div><button type="button" id="brkBtn" aria-expanded="false">التفاصيل</button></div>
+ </div>
+ <div class="brk" id="brk" hidden><div class="wrap" id="brkList"></div></div>
+</div>
+
+<style>
+.screen{padding:24px 0 34px}
+.screen[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--blk);color:#fff;text-decoration:none;font-weight:600}
+:root[data-theme=dark] .pager a{background:#2a2a2a}
+.hero{background:var(--blk);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,6vw,48px)}
+.hero h1 span{color:var(--red)}
+.hero p{color:#ccc;margin:8px 0 0}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#1c1c1c;border-radius:14px;padding:14px}
+.prices label{color:#bbb}.prices input,.prices select{background:#111;color:#fff;border-color:#3a3a3a}
+.prices .full{grid-column:1/-1}
+.upd{font-size:13px;color:#aaa;grid-column:1/-1;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.upd button{background:transparent;color:var(--gold);border:1px solid #444;border-radius:8px;min-height:36px;padding:2px 10px}
+.nis{grid-column:1/-1;font-size:15px}.nis b{color:var(--gold);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;min-height:120px;transition:border-color .15s}
+.tile:hover{border-color:var(--red)}
+.tile h3{font-size:18px}
+.tile p{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.tile b{font-size:17px;color:var(--red)}
+.tile.dark{background:var(--blk);color:#fff;border-color:var(--blk)}
+.tile.dark p{color:#bbb}.tile.dark b{color:var(--gold)}
+</style>
+<main>
+<section class="screen wrap" id="s-home">
+ <div class="hero">
+  <div><h1>حاسبة <span>الزكاة</span></h1>
+   <p>اختر نوع المال من الشاشات بالأسفل. كل نوع في شاشة مستقلة، والإجمالي يظهر دائمًا أعلى الصفحة.</p>
+   <p style="margin-top:14px;font-size:15px;color:#eee">إعداد: <b>د. أحمد هنداوي</b> — محاسب قانوني وخبير ضرائب، مراقب شركات مساهمة</p></div>
+  <div class="prices">
+   <div><label for="p24">ذهب عيار 24 (جم)</label><input id="p24" type="number" inputmode="decimal" value="6406"></div>
+   <div><label for="p21">ذهب عيار 21 (جم)</label><input id="p21" type="number" inputmode="decimal" value="5605"></div>
+   <div><label for="pS">فضة 999 (جم)</label><input id="pS" type="number" inputmode="decimal" value="77.5"></div>
+   <div class="full"><label for="basis">النصاب على أساس</label>
+    <select id="basis"><option value="g21">85 جرام ذهب عيار 21 (دار الإفتاء المصرية)</option><option value="g24">85 جرام ذهب خالص عيار 24 (الجمهور)</option><option value="silver">595 جرام فضة (الأحظ للفقراء)</option></select></div>
+   <div class="nis">النصاب: <b id="nisabOut">—</b></div>
+   <p class="upd"><span id="updTxt">أسعار 24 ديسمبر 2026 (الصاغة المصرية).</span><button type="button" id="updBtn">تحديث السعر الآن</button></p>
+  </div>
+ </div>
+ <div class="grid" id="tiles"></div>
+</section>
+<div id="screens"></div>
+</main>
+
+<style>
+.panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:clamp(26px,4.5vw,34px)}
+.lead{color:var(--mute);margin:6px 0 16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fields .full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);grid-column:1/-1;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.res{background:var(--blk);color:#fff;border-radius:18px;padding:22px;position:sticky;top:84px;border-top:5px solid var(--red)}
+.res .k{font-size:14px;color:#bbb}
+.res .big{font:800 clamp(32px,6vw,46px)/1.1 "Noto Kufi Arabic",sans-serif;color:var(--gold);margin:6px 0 4px}
+.res .st{display:inline-block;font-size:14px;padding:3px 12px;border-radius:999px;background:#333;margin-bottom:12px}
+.res .st.ok{background:var(--red);font-weight:600}
+.res ul{list-style:none;padding:0;margin:0;border-top:1px solid #333}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #2a2a2a;font-size:15px}
+.res li span:last-child{font-weight:600;white-space:nowrap}
+.res li.sum{color:var(--gold);font-size:16px}
+.res .msg{font-size:14px;color:#ccc;margin:12px 0 0}
+details.rules{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.rules summary{cursor:pointer;padding:14px 16px;font:600 16px "Noto Kufi Arabic",sans-serif;min-height:44px}
+details.rules>div{padding:0 18px 14px}
+details.rules li{margin-bottom:6px}
+.sec{grid-column:1/-1;font:700 16px "Noto Kufi Arabic",sans-serif;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:4px;margin-top:8px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:44px;padding:8px 18px;margin-top:12px}
+</style>
+
+<style>
+.mas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+.mas article{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.mas h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.mas h3 i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;flex:none}
+.mas p{margin:8px 0 0;font-size:15px}
+.mas .f{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.ayah{font:600 clamp(18px,3vw,22px)/2 "Noto Kufi Arabic",sans-serif;background:var(--soft);border-inline-start:5px solid var(--red);border-radius:14px;padding:18px;margin:14px 0 0}
+.no{margin-top:22px;border:2px solid var(--red);border-radius:16px;padding:18px}
+.no h3{color:var(--red);font-size:20px;margin-bottom:8px}
+.no li{margin-bottom:6px}
+.gen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:16px}
+.gen .box{border:1px solid var(--line);border-radius:16px;padding:18px}
+.gen h3{font-size:19px;margin-bottom:8px;color:var(--red)}
+.gen ol,.gen ul{padding-inline-start:20px;margin:0}
+</style>
+
+<style>
+.foot{background:var(--blk);color:#ddd;margin-top:10px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding-block:28px;font-size:14px}
+.foot h3{color:#fff;font-size:17px;margin-bottom:8px}
+.foot b{color:#fff}
+.foot a{color:var(--gold)}
+.foot .r{color:var(--red);font-weight:600}
+.foot .disc{grid-column:1/-1;border-top:1px solid #333;padding-top:14px;color:#aaa;font-size:13px}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <div><h3>د. أحمد هنداوي</h3>
+   <p style="margin:0">محاسب قانوني وخبير ضرائب<br>مراقب شركات مساهمة — ماجستير الضرائب<br>سجل الهيئة العامة للرقابة المالية رقم (639)<br>س.م.م رقم (36511)</p>
+   <p class="r" style="margin:8px 0 0">حامي حِمى المستثمرين</p></div>
+  <div><h3>العضويات</h3>
+   <p style="margin:0">عضو جمعية الضرائب المصرية<br>عضو الجمعية المصرية للمحاسبين والمراجعين القانونيين</p></div>
+  <div><h3>مكاتب AHTC</h3>
+   <p style="margin:0"><b>المركز الرئيسي:</b> 1 برج النصر – اللبيني – فيصل – الجيزة<br><b>فرع العياط:</b> طريق مصر أسيوط الزراعي – القطوري<br><b>فرع الشروق:</b> المجاورة الثانية – الشروق 2</p></div>
+  <div><h3>تواصل معنا</h3>
+   <p style="margin:0">هاتف: <b dir="ltr">01003233376</b> — <b dir="ltr">01000750078</b><br>مواعيد العمل: 9 صباحًا – 5 مساءً<br><a href="https://ahtc-eg.com">ahtc-eg.com</a><br><a href="https://facebook.com/Ahmedhendawy9090">facebook.com/Ahmedhendawy9090</a></p></div>
+  <p class="disc">هذه الحاسبة للاسترشاد. حسابات الأفراد تعتمد الأقوال المعمول بها في دار الإفتاء المصرية مع ذكر الخلاف المعتبر. والإقرار الزكوي للشركات مبني على اللائحة التنفيذية لجباية الزكاة الصادرة عام 1445هـ في المملكة العربية السعودية، وهو تقدير مبدئي لا يغني عن الإقرار الرسمي المقدَّم للهيئة. للحالات الخاصة تواصل مع مكتب AHTC.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const n=i=>{const e=$(i);const v=e?parseFloat(e.value):0;return isFinite(v)?v:0};
+const ch=i=>!!$(i)?.checked;
+const fmt=(v,c='ج.م',d=0)=>(v<0?'(':'')+Math.abs(v).toLocaleString('ar-EG',{maximumFractionDigits:d})+(v<0?')':'')+' '+c;
+const money=v=>fmt(v);
+const num=v=>v.toLocaleString('ar-EG',{maximumFractionDigits:2});
+const nisab=()=>{const b=$('basis').value;return b==='g24'?85*n('p24'):b==='silver'?595*n('pS'):85*n('p21')};
+const F=(id,lab,val='',cls='')=>`<div class="${cls}"><label for="${id}">${lab}</label><input id="${id}" type="number" inputmode="decimal" value="${val}" placeholder="0"></div>`;
+const S=(id,lab,opts,cls='')=>`<div class="${cls}"><label for="${id}">${lab}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+const C=(id,lab,on)=>`<label class="chk"><input id="${id}" type="checkbox"${on?' checked':''}> ${lab}</label>`;
+const H=t=>`<div class="sec">${t}</div>`;
+
+const T=[
+{id:'money',name:'زكاة المال',sub:'النقود والودائع والشهادات',title:'زكاة المال والمدخرات',lead:'النقود في البيت والبنك، الودائع والشهادات، والديون المرجوّة لك عند الآخرين.',
+ f:F('m1','النقود في اليد والحساب الجاري')+F('m2','الودائع وحسابات التوفير')+F('m3','شهادات الاستثمار (أصل المبلغ)')+F('m4','العوائد المتبقية من الشهادات')+F('m5','العملات الأجنبية (بالجنيه)')+F('m6','ديون لك مرجوّة السداد')+F('m7','ديون عليك حالّة (تُخصم)')+C('m8','مرّ على النصاب حول هجري كامل',true),
+ calc(){const g=n('m1')+n('m2')+n('m3')+n('m4')+n('m5')+n('m6');const net=g-n('m7');const N=nisab();const ok=net>=N&&ch('m8');
+  return{due:ok?net*.025:0,ok,rows:[['إجمالي الأموال',money(g)],['بعد خصم الديون',money(net)],['النصاب',money(N)],['النسبة','2.5٪ (ربع العشر)']],
+  msg:!ch('m8')?'لا زكاة قبل مرور الحول.':net<N?'المال أقل من النصاب، فلا زكاة فيه.':'الزكاة 2.5٪ من صافي المال.'}},
+ rules:`<ul><li>تجب الزكاة في النقود إذا بلغت النصاب ومرّ عليها حول هجري، بمقدار <b>ربع العشر (2.5٪)</b>.</li><li>النصاب عند دار الإفتاء المصرية ما يعادل <b>85 جرامًا من الذهب عيار 21</b>، ويرى الجمهور أن الاعتبار بالذهب الخالص (عيار 24).</li><li><b>الودائع والشهادات</b>: يُزكّى أصل المبلغ مع ما بقي من عائده إذا حال الحول وبلغ النصاب.</li><li><b>الدين المرجوّ</b> عند مليء مقرّ به يُزكّى كل عام. أما الدين المتعثر فيُزكّى عند قبضه عن سنة واحدة على قول المالكية.</li><li><b>الدين الذي عليك</b> وحلّ سداده يُخصم قبل الحساب.</li></ul>`},
+
+{id:'gold',name:'الذهب والفضة',sub:'سبائك وحُلي وفضة',title:'زكاة الذهب والفضة',lead:'أدخل وزن الذهب بالجرام لكل عيار، والفضة بالجرام.',
+ f:F('g24','ذهب عيار 24 (جرام)')+F('g21','ذهب عيار 21 (جرام)')+F('g18','ذهب عيار 18 (جرام)')+F('gS','فضة (جرام)')+S('gT','نوع الذهب',[['save','للادخار والاستثمار (سبائك، جنيهات، حلي مدّخرة)'],['wear','حُلي للزينة المعتادة'],['hanafi','حُلي للزينة، وأريد الأخذ بقول الحنفية بوجوب زكاته']],'full')+C('g8','مرّ على الذهب حول هجري كامل',true),
+ calc(){const p24=n('p24'),p21=n('p21');const v=n('g24')*p24+n('g21')*p21+n('g18')*p24*.75;const sv=n('gS')*n('pS');const t=$('gT').value;const N=nisab();
+  const base=(t==='wear'?0:v)+sv;const ok=base>=N&&ch('g8');const pure=n('g24')+n('g21')*.875+n('g18')*.75;
+  return{due:ok?base*.025:0,ok,rows:[['قيمة الذهب',money(v)],['قيمة الفضة',money(sv)],['الذهب الخالص المعادل',num(pure)+' جم'],['الوعاء الزكوي',money(base)],['النصاب',money(N)]],
+  msg:t==='wear'&&v>0?'حُلي الزينة المعتادة لا زكاة فيه عند الجمهور ودار الإفتاء، إلا إن زاد على المعتاد.':!ch('g8')?'لا زكاة قبل مرور الحول.':base<N?'القيمة أقل من النصاب، فلا زكاة.':'يجوز إخراجها ذهبًا: '+num(pure*.025)+' جم ذهب خالص تقريبًا، أو نقدًا بقيمتها.'}},
+ rules:`<ul><li>نصاب الذهب <b>85 جرامًا</b> ونصاب الفضة <b>595 جرامًا</b>، والواجب <b>2.5٪</b> بعد مرور الحول.</li><li><b>ذهب الادخار</b> كالسبائك والجنيهات والحلي المدّخرة تجب فيه الزكاة باتفاق.</li><li><b>حُلي المرأة المعدّ للزينة المعتادة</b>: لا زكاة فيه عند المالكية والشافعية والحنابلة، وهو ما تفتي به دار الإفتاء المصرية. ويرى الحنفية وجوب زكاته، والحاسبة تتيح لك الأخذ بهذا القول احتياطًا.</li><li>ما زاد عن حد الزينة المعتاد في عُرف أمثال المرأة تجب فيه الزكاة.</li><li>يُضم الذهب والفضة إلى النقود في تكميل النصاب.</li></ul>`},
+
+{id:'trade',name:'عروض التجارة',sub:'للمحلات والتجار',title:'زكاة عروض التجارة',lead:'للمحلات والتجار: البضاعة والنقدية وما لك عند العملاء، بعد خصم ما عليك للموردين. وللشركات استخدم شاشة الإقرار الزكوي.',
+ f:F('t1','قيمة البضاعة بسعر السوق يوم الحول')+F('t2','النقدية في الخزينة والبنك')+F('t3','مديونيات العملاء المرجوّة')+F('t4','بضاعة بالطريق أو أمانة لدى الغير')+F('t5','ديون حالّة للموردين والدائنين (تُخصم)')+F('t6','مستحقات وأجور ومصروفات حالّة (تُخصم)')+C('t8','مرّ على بدء النشاط حول هجري',true),
+ calc(){const a=n('t1')+n('t2')+n('t3')+n('t4');const l=n('t5')+n('t6');const net=a-l;const N=nisab();const ok=net>=N&&ch('t8');
+  return{due:ok?net*.025:0,ok,rows:[['الأصول الزكوية',money(a)],['الالتزامات المخصومة',money(l)],['الوعاء الزكوي',money(net)],['النصاب',money(N)]],
+  msg:!ch('t8')?'لا زكاة قبل مرور الحول.':net<N?'الوعاء أقل من النصاب، فلا زكاة.':'الأصول الثابتة كالمحل والمعدات والسيارات لا تدخل في الحساب.'}},
+ rules:`<ul><li>عروض التجارة هي كل ما يُشترى بنية البيع والربح، وتجب فيها الزكاة بنسبة <b>2.5٪</b> إذا بلغت النصاب وحال عليها الحول.</li><li>المعادلة: <b>(البضاعة + النقدية + الديون المرجوّة) − الالتزامات الحالّة</b>.</li><li>تُقوّم البضاعة <b>بسعر السوق يوم وجوب الزكاة</b>، لا بسعر شرائها.</li><li><b>الأصول الثابتة</b> كالمباني والآلات والأثاث والسيارات المستخدمة في النشاط لا زكاة فيها.</li><li>يُحسب الحول من يوم ملك نصاب التجارة، ويُزكّى الربح مع رأس المال ولو لم يمر عليه حول مستقل.</li></ul>`},
+
+{id:'stocks',name:'الأسهم',sub:'مضاربة أو استثمار',title:'زكاة الأسهم والصناديق',lead:'تختلف طريقة الحساب حسب نيتك: مضاربة وبيع، أم استثمار طويل للأرباح.',
+ f:S('sT','نيتك من الأسهم',[['trade','المضاربة والبيع (تجارة)'],['inv','الاستثمار طويل الأجل للأرباح']],'full')+F('s1','القيمة السوقية للأسهم يوم الحول')+F('s2','عدد الأسهم')+F('s3','نصيب السهم من الأصول الزكوية للشركة')+F('s4','الأرباح الموزعة المتبقية معك')+C('s8','مرّ على الأسهم حول هجري',true),
+ calc(){const t=$('sT').value;const N=nisab();const base=t==='trade'?n('s1')+n('s4'):(n('s3')>0?n('s2')*n('s3')+n('s4'):n('s4'));const ok=base>=N&&ch('s8');
+  return{due:ok?base*.025:0,ok,rows:[['طريقة الحساب',t==='trade'?'القيمة السوقية كاملة':'الأصول الزكوية للسهم'],['الوعاء الزكوي',money(base)],['النصاب',money(N)]],
+  msg:t==='inv'&&!n('s3')?'إن لم تعرف نصيب السهم من الأصول الزكوية، تُزكّى الأرباح الموزعة إذا بلغت مع مالك النصاب.':!ch('s8')?'لا زكاة قبل مرور الحول.':base<N?'أقل من النصاب منفردًا. أضفه إلى نقودك في شاشة زكاة المال.':'الزكاة 2.5٪ من الوعاء.'}},
+ rules:`<ul><li><b>أسهم المضاربة</b>: تعامل معاملة عروض التجارة، فتُزكّى قيمتها السوقية كاملة بنسبة 2.5٪.</li><li><b>أسهم الاستثمار</b>: يُزكّى نصيب السهم من أصول الشركة الزكوية (النقدية والمخزون والمديونيات)، وتجده في القوائم المالية.</li><li>إذا أخرجت الشركة الزكاة عن مساهميها سقطت عنهم.</li><li>صناديق الاستثمار تُزكّى بقيمة الوثيقة يوم الحول إن كانت للمتاجرة.</li></ul>`},
+
+{id:'crops',name:'الزروع والثمار',sub:'العُشر ونصف العُشر',title:'زكاة الزروع والثمار',lead:'تجب يوم الحصاد بلا حول، ونسبتها تتحدد حسب طريقة الري.',
+ f:F('c1','كمية المحصول (كيلوجرام)')+F('c2','سعر الكيلو (جنيه)')+S('c3','طريقة الري',[['10','بالمطر أو الأنهار بلا تكلفة — العُشر 10٪'],['5','بالآلات أو بتكلفة — نصف العُشر 5٪'],['7.5','مختلطة مناصفة — 7.5٪']],'full')+F('c4','نصاب المحصول (كجم)','653'),
+ calc(){const q=n('c1'),p=n('c2'),r=parseFloat($('c3').value)/100,N=n('c4')||653;const ok=q>=N;const kg=ok?q*r:0;
+  return{due:ok?kg*p:0,ok,big:ok&&!p?num(kg)+' كجم':null,rows:[['المحصول',num(q)+' كجم'],['النصاب (5 أوسق)',num(N)+' كجم'],['النسبة',(r*100)+'٪'],['الواجب عينًا',num(kg)+' كجم'],['الواجب نقدًا',p?money(kg*p):'أدخل السعر']],
+  msg:!ok?'المحصول أقل من النصاب، فلا زكاة فيه.':'تُخرج يوم الحصاد، ويجوز إخراج القيمة نقدًا على مذهب الحنفية.'}},
+ rules:`<ul><li>قال ﷺ: «فيما سقت السماء والعيون أو كان عَثَريًّا العُشر، وما سُقي بالنضح نصف العُشر» [رواه البخاري].</li><li><b>النصاب خمسة أوسق</b>، وتقديرها نحو <b>653 كجم</b> من الحبوب، ويختلف قليلًا بحسب نوع المحصول.</li><li>لا يُشترط الحول، وتجب الزكاة <b>عند الحصاد</b> لكل محصول.</li><li>يرى أبو حنيفة وجوب الزكاة في كل ما يخرج من الأرض قلّ أو كثر، ويرى الجمهور اشتراط النصاب.</li><li>على المستأجر زكاة الزرع، وعلى المالك زكاة الأجرة إن بلغت نصابًا مع ماله.</li></ul>`},
+
+{id:'cattle',name:'الأنعام',sub:'إبل وبقر وغنم',title:'زكاة الأنعام',lead:'الإبل والبقر (ومنه الجاموس) والغنم (ومنه الماعز) السائمة التي ترعى أكثر العام.',
+ f:F('a1','عدد الإبل')+F('a2','عدد البقر والجاموس')+F('a3','عدد الغنم والماعز')+C('a4','سائمة ترعى أكثر العام ومرّ عليها حول',true),
+ calc(){const ok0=ch('a4');const out=[];let any=false;
+  const pair=(c,x,y,nx,ny)=>{let best=[0,0,-1];for(let b=0;b*y<=c;b++){const a=Math.floor((c-b*y)/x),cov=a*x+b*y;if(cov>best[2])best=[a,b,cov]}return[best[0]?best[0]+' '+nx:'',best[1]?best[1]+' '+ny:''].filter(Boolean).join(' + ')};
+  const camel=c=>c<5?'':c<25?Math.floor(c/5)+' شاة':c<36?'بنت مخاض (أتمت سنة)':c<46?'بنت لبون (أتمت سنتين)':c<61?'حِقّة (أتمت 3 سنوات)':c<76?'جذعة (أتمت 4 سنوات)':c<91?'2 بنت لبون':c<121?'2 حِقّة':pair(c,40,50,'بنت لبون','حِقّة');
+  const cow=c=>c<30?'':c<40?'تبيع (أتم سنة)':c<60?'مُسِنّة (أتمت سنتين)':pair(c,30,40,'تبيع','مُسِنّة');
+  const sheep=c=>c<40?'':c<121?'شاة واحدة':c<201?'2 شاة':c<400?'3 شياه':Math.floor(c/100)+' شياه';
+  [['الإبل',n('a1'),camel,5],['البقر',n('a2'),cow,30],['الغنم',n('a3'),sheep,40]].forEach(([k,c,f,mn])=>{if(!c)return;const r=f(Math.floor(c));if(r)any=true;out.push([k+' ('+num(c)+')',r||'أقل من النصاب ('+num(mn)+')'])});
+  return{due:0,ok:ok0&&any,big:ok0&&any?'زكاة عينية':'لا زكاة',rows:out.length?out:[['أدخل الأعداد','—']],
+  msg:!ok0?'لا زكاة في المعلوفة أغلب العام عند الجمهور. وإن كانت للتجارة فاحسبها في عروض التجارة.':'تُخرج من وسط المال، لا من خياره ولا من رديئه. ولا تدخل في الإجمالي النقدي لأنها عينية.'}},
+ rules:`<ul><li>تجب في الأنعام بشرط <b>بلوغ النصاب، وحولان الحول، والسَّوم</b> أي الرعي أكثر العام عند الجمهور.</li><li><b>الإبل</b>: نصابها 5، وفيها شاة، ثم في كل 5 شاة حتى 24. من 25 بنت مخاض، ومن 36 بنت لبون، ومن 46 حِقّة، ومن 61 جذعة، ومن 76 بنتا لبون، ومن 91 حِقّتان. وما زاد على 120 ففي كل 40 بنت لبون وفي كل 50 حِقّة.</li><li><b>البقر والجاموس</b>: نصابها 30 وفيها تبيع، وفي 40 مُسِنّة، ثم في كل 30 تبيع وفي كل 40 مُسِنّة.</li><li><b>الغنم والماعز</b>: من 40 إلى 120 شاة، ومن 121 إلى 200 شاتان، ومن 201 إلى 399 ثلاث شياه، ثم في كل 100 شاة.</li><li>مزارع التسمين والإنتاج المعدّة للبيع تُزكّى زكاة عروض التجارة بنسبة 2.5٪ من قيمتها.</li></ul>`},
+
+{id:'rent',name:'المستغلات',sub:'العقارات المؤجرة',title:'زكاة المستغلات (الإيجارات)',lead:'العقارات المؤجرة، وسيارات الأجرة، والآلات المؤجرة: لا زكاة في الأصل، وإنما في الدخل.',
+ f:F('r1','إجمالي الإيجار السنوي المحصّل')+F('r2','مصروفات الصيانة والضرائب والتشغيل')+F('r3','المتبقي من الدخل يوم الحول (إن صُرف جزء منه)')+S('r4','الرأي المتّبع',[['cash','يُضم الباقي إلى النقود ويُزكّى 2.5٪ (الجمهور)'],['crop','قياسًا على الزروع: 10٪ من صافي الدخل عند قبضه']],'full'),
+ calc(){const net=n('r1')-n('r2');const rem=n('r3')||net;const t=$('r4').value;const N=nisab();let due=0,ok,rows;
+  if(t==='cash'){ok=rem>=N;due=ok?rem*.025:0;rows=[['صافي الدخل',money(net)],['المتبقي يوم الحول',money(rem)],['النصاب',money(N)],['النسبة','2.5٪']]}
+  else{ok=net>=N;due=ok?net*.1:0;rows=[['صافي الدخل',money(net)],['النصاب',money(N)],['النسبة','10٪ من الصافي']]}
+  return{due,ok,rows,msg:!ok?'الدخل أقل من النصاب منفردًا. أضفه إلى نقودك في شاشة زكاة المال.':t==='cash'?'قيمة العقار نفسه لا زكاة فيها ما دام للإيجار لا للبيع.':'هذا قول بعض المعاصرين، والأحوط عند كثير من العلماء هو الرأي الأول.'}},
+ rules:`<ul><li><b>المستغلات</b> هي الأموال التي لا تُباع، وإنما يُنتفع بدخلها، كالعقارات والسيارات والمعدات المؤجرة.</li><li><b>لا زكاة في قيمة الأصل</b> نفسه، لأنه ليس معدًّا للتجارة.</li><li>الرأي الأول وهو رأي الجمهور: يُضم صافي الدخل إلى بقية النقود، ويُزكّى ما بقي منه عند الحول بنسبة 2.5٪.</li><li>الرأي الثاني لبعض المعاصرين: يُزكّى صافي الدخل عند قبضه بنسبة 10٪ قياسًا على الزروع.</li><li>العقار المشترى بنية البيع يُعامل كعروض التجارة، فتُزكّى قيمته السوقية كل عام.</li></ul>`},
+
+{id:'rikaz',name:'الركاز والمعادن',sub:'الخُمس وربع العشر',title:'زكاة الركاز والمعادن',lead:'الركاز: الكنز المدفون من أموال الأمم السابقة. والمعادن: ما يُستخرج من باطن الأرض.',
+ f:S('k1','النوع',[['rikaz','ركاز (كنز مدفون) — الخُمس 20٪'],['maadin','معادن مستخرجة — 2.5٪ (الجمهور)'],['hanafi','معادن مستخرجة — الخُمس 20٪ (الحنفية)']],'full')+F('k2','قيمة ما وُجد أو استُخرج'),
+ calc(){const t=$('k1').value,v=n('k2'),N=nisab();let ok,due;if(t==='maadin'){ok=v>=N;due=ok?v*.025:0}else{ok=v>0;due=v*.2}
+  return{due,ok,rows:[['القيمة',money(v)],['النسبة',t==='maadin'?'2.5٪':'20٪ (الخُمس)'],['النصاب',t==='maadin'?money(N):'لا يُشترط']],msg:'تجب فور الحصول عليه بلا حول.'}},
+ rules:`<ul><li>قال ﷺ: «وفي الركاز الخُمس» [متفق عليه].</li><li><b>الركاز</b>: يجب فيه الخُمس (20٪) فور وجوده، بلا نصاب ولا حول عند الجمهور.</li><li><b>المعادن</b>: يرى الجمهور فيها ربع العشر (2.5٪) إذا بلغت النصاب، ويرى الحنفية فيها الخُمس.</li><li>تنظم القوانين المعاصرة ملكية الآثار والمعادن، فيُراعى القانون قبل التصرف فيها.</li></ul>`},
+
+{id:'fitr',name:'زكاة الفطر',sub:'عن كل فرد',title:'زكاة الفطر',lead:'تجب على كل مسلم يملك قوت يوم العيد وليلته، عن نفسه وعمّن تلزمه نفقتهم.',
+ f:F('f1','عدد الأفراد (أنت ومن تعول)','0')+F('f2','قيمة زكاة الفطر للفرد (جنيه)','35')+F('f3','أو بالحبوب: وزن الصاع (كجم)','2.04'),
+ calc(){const p=Math.floor(n('f1')),v=n('f2');return{due:p*v,ok:p>0,rows:[['عدد الأفراد',num(p)],['قيمة الفرد',fmt(v,'ج.م',2)],['إن أخرجتها حبوبًا',num(p*n('f3'))+' كجم قمح']],msg:'تُخرج قبل صلاة عيد الفطر، ويجوز تعجيلها من أول رمضان.'}},
+ rules:`<ul><li>فرضها النبي ﷺ «صاعًا من تمر أو صاعًا من شعير على العبد والحر والذكر والأنثى والصغير والكبير من المسلمين» [متفق عليه].</li><li>مقدارها <b>صاع</b> من غالب قوت البلد، ويعادل نحو <b>2.04 كجم</b> من القمح.</li><li>حددت دار الإفتاء المصرية قيمتها لعام 1447هـ / 2026م بـ <b>35 جنيهًا كحد أدنى</b> عن الفرد، ويُستحب الزيادة لمن قدر.</li><li>يجوز إخراجها نقدًا على مذهب الحنفية، وهو ما تفتي به دار الإفتاء المصرية تيسيرًا على الفقراء.</li><li>وقتها: من أول رمضان، وآخر وقتها قبل صلاة العيد.</li></ul>`}
+];
+
+/* ===== الإقرار الزكوي للشركات (اللائحة السعودية 1445هـ) ===== */
+const CO={id:'company',name:'إقرار زكوي للشركات',sub:'وفق اللائحة السعودية 1445هـ',title:'الإقرار الزكوي للشركات',lead:'تقدير مبدئي للوعاء الزكوي والزكاة المستحقة لمكلف الحسابات وفق اللائحة التنفيذية لجباية الزكاة الصادرة عام 1445هـ. أدخل الأرصدة من قائمة المركز المالي في نهاية العام الزكوي.',
+ f:S('zc','العملة',[['ر.س','ريال سعودي'],['ج.م','جنيه مصري'],['$','دولار']])+F('zd','عدد أيام السنة المالية','365')+F('zo','نسبة ملكية السعوديين والخليجيين ٪','100')+F('zn','اسم المنشأة (اختياري)','','')
+ +H('أولًا: صافي الربح المعدل')+F('z1','صافي الربح (الخسارة) الدفتري قبل الزكاة')+F('z2','يضاف: مخصصات مكوّنة خلال العام ومصروفات غير جائزة الحسم')+F('z3','يخصم: مخصصات مستخدمة وتعديلات أخرى')
+ +H('ثانيًا: حقوق الملكية وما في حكمها (رصيد آخر المدة)')+F('e1','رأس المال المدفوع')+F('e2','الاحتياطيات (نظامي، اتفاقي، أخرى)')+F('e3','الأرباح المبقاة (المحتجزة) شاملة ربح العام')+F('e4','المخصصات عدا مكافأة نهاية الخدمة')+F('e5','قروض وجاري الشركاء المصنفة ضمن حقوق الملكية')+F('e6','أرباح معلنة للتوزيع لم تُصرف')
+ +H('ثالثًا: الالتزامات غير المتداولة')+F('l1','القروض طويلة الأجل')+F('l2','مخصص مكافأة نهاية الخدمة والإجازات')+F('l3','التزامات عقود الإيجار وأخرى غير متداولة')
+ +H('رابعًا: عناصر الحسم (المادة 26)')+F('d1','صافي الأصول الثابتة ومشروعات تحت التنفيذ')+F('d2','الأصول غير الملموسة')+F('d3','أصول حق الاستخدام')+F('d4','استثمارات في منشآت داخل المملكة خاضعة للزكاة')+F('d5','عقارات استثمارية غير معدة للبيع')+F('d6','قطع غيار ومواد غير معدة للبيع')+F('d7','ودائع نظامية وأصل ضريبي مؤجل')+F('d8','عناصر حسم أخرى وفق اللائحة')
+ +H('خامسًا: للحد الأدنى للوعاء')+F('ta','إجمالي الأصول في قائمة المركز المالي')
+ +'<div class="full noprint"><button type="button" class="btn" id="printCo">طباعة الإقرار</button></div>',
+ calc(){const c=$('zc').value,f=v=>fmt(v,c);
+  const book=n('z1'),adj=book+n('z2')-n('z3'),diff=adj-book;
+  const eq=n('e1')+n('e2')+n('e3')+n('e4')+n('e5')+n('e6');
+  const ncl=n('l1')+n('l2')+n('l3');
+  const ded=n('d1')+n('d2')+n('d3')+n('d4')+n('d5')+n('d6')+n('d7')+n('d8');
+  const nclAdd=Math.min(ncl,ded);
+  let base=eq+diff+nclAdd-ded, note='';
+  const max=eq+diff; if(base>max){base=max;note='طُبّق الحد الأعلى للوعاء (المادة 28).'}
+  if(base<adj&&adj>0){const alt=Math.min(Math.max(n('ta')-ded,0)+diff,adj);if(alt>base){base=alt;note='طُبّق الحد الأدنى للوعاء (المادة 27): الأقل من صافي الربح المعدل ومجموع الأصول غير المحسومة.'}}
+  if(base<0){base=0;note=note||'الوعاء سالب ولا يوجد ربح معدل، فلا زكاة.'}
+  const days=n('zd')||365, rate=.025/354*days, own=Math.min(Math.max(n('zo'),0),100)/100;
+  const due=base*rate*own;
+  return{due,ok:due>0,cur:c,big:f(due),rows:[['صافي الربح المعدل',f(adj)],['حقوق الملكية وما في حكمها',f(eq)],['فرق الربح المعدل عن الدفتري',f(diff)],['الالتزامات غير المتداولة المضافة',f(nclAdd)],['عناصر الحسم',f(-ded)],['الوعاء الزكوي','<b>'+f(base)+'</b>'],['نسبة الزكاة',(rate*100).toFixed(4)+'٪ عن '+num(days)+' يومًا'],['حصة السعوديين والخليجيين',num(own*100)+'٪']],
+  msg:(note?note+' ':'')+'تُضاف الالتزامات غير المتداولة في حدود عناصر الحسم فقط، ولا يُضاف الفرق إن زادت عليها.'}},
+ rules:`<ul>
+ <li><b>المعادلة:</b> الوعاء الزكوي = حقوق الملكية وما في حكمها + فرق صافي الربح المعدل عن الدفتري + الالتزامات غير المتداولة (في حدود عناصر الحسم) − عناصر الحسم.</li>
+ <li><b>المخصصات</b> تُعامل معاملة حقوق الملكية وتُضاف برصيد آخر المدة، باستثناء مخصص مكافأة نهاية الخدمة والإجازات، فيُعاملان معاملة الالتزامات غير المتداولة.</li>
+ <li><b>الالتزامات غير المتداولة</b> مقابلة للأصول غير المتداولة. إذا ساوت عناصر الحسم أو زادت عليها لا يُضاف الفرق إلى الوعاء.</li>
+ <li><b>عناصر الحسم (المادة 26):</b> صافي الأصول الثابتة، والأصول غير الملموسة، والاستثمارات في منشآت وصناديق داخل المملكة، والمواد غير المعدة للبيع، والودائع النظامية، والأصل الضريبي المؤجل، وغيرها مما نصت عليه اللائحة.</li>
+ <li><b>الحد الأعلى (المادة 28):</b> لا يتجاوز الوعاء حقوق الملكية وما في حكمها مضافًا إليها فرق الربح المعدل عن الدفتري.</li>
+ <li><b>الحد الأدنى (المادة 27):</b> إذا نقص الوعاء عن صافي الربح المعدل، يكون الوعاء الأقل من: صافي الربح المعدل، أو مجموع الأصول غير المحسومة مضافًا إليه فرق الربح.</li>
+ <li><b>النسبة (المادة 15):</b> 2.5٪ للسنة الهجرية. وإذا كانت السنة المالية ميلادية تُحسب بالأيام: (2.5٪ ÷ 354) × أيام السنة المالية، أي نحو 2.5776٪ لسنة 365 يومًا.</li>
+ <li>تجب الزكاة على حصة السعوديين ومواطني دول مجلس التعاون، أما حصة غيرهم فتخضع لضريبة الدخل.</li></ul>`};
+
+const ALL=[...T,CO];
+const extra=[{id:'masarif',name:'مصارف الزكاة',sub:'الأصناف الثمانية في الفقه'},{id:'rules',name:'القواعد العامة',sub:'شروط الوجوب ونصائح'}];
+
+$('tiles').innerHTML=ALL.map(t=>`<a class="tile${t.id==='company'?' dark':''}" href="#${t.id}"><h3>${t.name}</h3><p>${t.sub}</p><b id="tv-${t.id}">—</b></a>`).join('')+extra.map(t=>`<a class="tile" href="#${t.id}"><h3>${t.name}</h3><p>${t.sub}</p><b>اقرأ ←</b></a>`).join('');
+
+const order=[...ALL.map(t=>t.id),'masarif','rules'];
+const nameOf=id=>(ALL.find(t=>t.id===id)||extra.find(t=>t.id===id)).name;
+const pager=id=>{const i=order.indexOf(id),p=order[i-1],q=order[i+1];return`<div class="pager noprint">${p?`<a href="#${p}">→ ${nameOf(p)}</a>`:'<span></span>'}${q?`<a href="#${q}">${nameOf(q)} ←</a>`:''}</div>`};
+
+$('screens').innerHTML=ALL.map(t=>`<section class="screen wrap" id="s-${t.id}" hidden>
+ <a class="back noprint" href="#home">→ كل أنواع الزكاة</a>
+ <div class="panel"><div><h2>${t.title}</h2><p class="lead">${t.lead}</p><div class="fields">${t.f}</div>
+ <details class="rules" open><summary>القواعد الشرعية والنظامية</summary><div>${t.rules}</div></details></div>
+ <aside class="res" aria-live="polite" id="res-${t.id}"></aside></div>${pager(t.id)}</section>`).join('')
++`<section class="screen wrap" id="s-masarif" hidden>
+ <a class="back noprint" href="#home">→ كل أنواع الزكاة</a>
+ <h2 style="font-size:clamp(26px,4.5vw,36px)">مصارف الزكاة الثمانية</h2>
+ <p class="ayah">﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ فَرِيضَةً مِّنَ اللَّهِ وَاللَّهُ عَلِيمٌ حَكِيمٌ﴾ <span style="font-size:14px;font-weight:400">[التوبة: 60]</span></p>
+ <p style="color:var(--mute);margin-top:12px">حصرت الآية مصارف الزكاة في ثمانية أصناف بأداة الحصر «إنما»، فلا يجوز صرفها في غيرها.</p>
+ <div class="mas" id="masList"></div>
+ <div class="no"><h3>من لا يجوز دفع الزكاة إليهم</h3><ul>
+  <li><b>الأغنياء</b> والقادر على الكسب: لقوله ﷺ: «لا حظَّ فيها لغنيٍّ ولا لقويٍّ مكتسب» [رواه أبو داود والنسائي].</li>
+  <li><b>الأصول والفروع</b>: الآباء والأمهات والأجداد، والأبناء والأحفاد، لأن نفقتهم واجبة على المزكي.</li>
+  <li><b>الزوجة</b>، لأن نفقتها واجبة على زوجها. ويجوز للزوجة أن تعطي زكاتها لزوجها الفقير عند الجمهور، لحديث زينب امرأة ابن مسعود رضي الله عنهما.</li>
+  <li><b>آل بيت النبي ﷺ</b> من بني هاشم عند الجمهور، لقوله ﷺ: «إن الصدقة لا تنبغي لآل محمد» [رواه مسلم].</li>
+  <li><b>غير المسلم</b>، إلا من سهم المؤلفة قلوبهم عند من يرى بقاءه.</li></ul></div>
+ <div class="gen"><div class="box"><h3>أحكام في توزيع الزكاة</h3><ul>
+  <li>لا يجب استيعاب الأصناف الثمانية، ويجوز إعطاء الزكاة لصنف واحد عند الجمهور. ويرى الشافعية وجوب التعميم ما أمكن.</li>
+  <li>يُشترط <b>التمليك</b>: أن تُعطى للمستحق نفسه، فلا تُبنى بها المساجد مثلًا عند جمهور الفقهاء.</li>
+  <li>الأصل إخراجها في بلد المال، ويجوز نقلها لقريب محتاج أو لبلد أشد حاجة.</li>
+  <li>الأقارب المحتاجون من غير الأصول والفروع أولى بها، فهي «صدقة وصلة».</li>
+  <li>تجب <b>النية</b> عند إخراجها، ولا يلزم إخبار الفقير بأنها زكاة.</li></ul></div></div>
+ ${pager('masarif')}</section>
+<section class="screen wrap" id="s-rules" hidden>
+ <a class="back noprint" href="#home">→ كل أنواع الزكاة</a>
+ <h2 style="font-size:clamp(26px,4.5vw,36px)">القواعد العامة للزكاة</h2>
+ <div class="gen">
+  <div class="box"><h3>شروط وجوب الزكاة</h3><ol>
+   <li><b>الإسلام</b> والحرية.</li>
+   <li><b>الملك التام</b>: أن يكون المال في يدك وتتصرف فيه.</li>
+   <li><b>بلوغ النصاب</b>: ما يعادل 85 جرامًا من الذهب عيار 21 على المعتمد عند دار الإفتاء المصرية.</li>
+   <li><b>حولان الحول</b>: مرور سنة هجرية كاملة (354 يومًا تقريبًا). ولا يُشترط في الزروع والركاز وزكاة الفطر.</li>
+   <li><b>الفراغ من الدَّين</b>: يُخصم الدين الحالّ، فإن نقص المال بعده عن النصاب فلا زكاة.</li>
+   <li><b>الفضل عن الحاجات الأصلية</b>: لا زكاة في بيت السكن، والسيارة الخاصة، والأثاث، وأدوات العمل.</li></ol></div>
+  <div class="box"><h3>نصائح عملية</h3><ul>
+   <li>حدد يومًا ثابتًا في السنة الهجرية لحساب زكاتك كل عام.</li>
+   <li>اجمع كل أموالك الزكوية في يوم الحول، ثم احسب الزكاة مرة واحدة.</li>
+   <li>المال المستفاد أثناء السنة يُضم إلى أصل النصاب ويُزكّى معه تيسيرًا.</li>
+   <li>يجوز تعجيل الزكاة قبل الحول، ولا يجوز تأخيرها بعده إلا لعذر.</li>
+   <li>للاستفسار الشرعي: الخط الساخن لدار الإفتاء المصرية 107.</li></ul></div>
+ </div>${pager('rules')}</section>`;
+
+const MAS=[
+ ['الفقراء','من لا يجد شيئًا، أو يجد أقل من نصف كفايته وكفاية من يعول.','الفقير أشد حاجة من المسكين عند الشافعية والحنابلة، والعكس عند الحنفية والمالكية. ويُعطى ما يكفيه عامًا كاملًا، ويرى الشافعية إعطاءه ما يغنيه العمر بأداة حرفة أو رأس مال.'],
+ ['المساكين','من يجد أكثر من نصف كفايته لكنه لا يجد تمامها، كمن له دخل لا يكفيه.','قال ﷺ: «ليس المسكين الذي ترده اللقمة واللقمتان، ولكن المسكين الذي ليس له غنى يغنيه، ويستحيي أن يسأل» [متفق عليه].'],
+ ['العاملون عليها','كل من يعمل في جمع الزكاة وحفظها وحسابها وتوزيعها بتكليف من ولي الأمر.','يُعطون أجر عملهم ولو كانوا أغنياء. أما من يوزع زكاته بنفسه أو موظفو الجمعيات بأجر ثابت، فلا يأخذون من هذا السهم.'],
+ ['المؤلفة قلوبهم','من يُرجى إسلامه، أو تقوية إيمانه، أو كفّ شره عن المسلمين.','يرى الجمهور بقاء هذا السهم عند الحاجة إليه ويقدره ولي الأمر. ويرى الحنفية سقوطه بعز الإسلام منذ عهد عمر رضي الله عنه.'],
+ ['في الرقاب','تحرير العبيد، ومساعدة المكاتَب على سداد ما اتفق عليه مع سيده.','لعدم وجود الرق اليوم، يرى كثير من العلماء صرف هذا السهم في فكاك الأسرى المسلمين.'],
+ ['الغارمون','المدين العاجز عن سداد دينه في أمر مباح، ومن استدان لإصلاح ذات البين.','يُعطى ما يسدد دينه بشرط أن يكون الدين في غير معصية وأن يكون حالًّا أو قريب الحلول. ومن استدان للإصلاح بين الناس يُعطى ولو كان غنيًّا.'],
+ ['في سبيل الله','المجاهدون المتطوعون في سبيل الله، يُعطون ما يحتاجونه.','هذا قول جمهور الفقهاء. وتوسع بعض المعاصرين فأدخلوا فيه الدعوة إلى الله وطلب العلم الشرعي، ومنع آخرون التوسع إلى كل وجوه البر حتى لا تذوب المصارف.'],
+ ['ابن السبيل','المسافر الذي انقطعت به السبل وفقد نفقته، ولو كان غنيًّا في بلده.','يُعطى ما يوصله إلى بلده بشرط أن يكون سفره في غير معصية. ويُلحق به المهجّرون واللاجئون المحتاجون عند بعض المعاصرين.']];
+$('masList').innerHTML=MAS.map((m,i)=>`<article><h3><i>${(i+1).toLocaleString('ar-EG')}</i>${m[0]}</h3><p>${m[1]}</p><p class="f">${m[2]}</p></article>`).join('');
+
+const show=()=>{let id=location.hash.slice(1);if(!$('s-'+id))id='home';document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!=='s-'+id);scrollTo(0,0)};
+addEventListener('hashchange',show);
+
+const run=()=>{$('nisabOut').textContent=money(nisab());let sum=0;const parts=[];let coTxt='';
+ ALL.forEach(t=>{const r=t.calc();
+  $('res-'+t.id).innerHTML=`<div class="k">${t.id==='company'?'الزكاة المستحقة':'الزكاة الواجبة'}</div><div class="big">${r.big||money(r.due)}</div><span class="st${r.ok?' ok':''}">${r.ok?'تجب الزكاة':'لا تجب الزكاة'}</span><ul>${r.rows.map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul><p class="msg">${r.msg}</p>`;
+  $('tv-'+t.id).textContent=r.big||(r.due>0?money(r.due):'لم تُحسب');
+  if(t.id==='company'){if(r.due>0)coTxt=fmt(r.due,r.cur)}else if(r.due>0){sum+=r.due;parts.push([t.name,r.due])}});
+ $('sum').textContent=money(sum);
+ $('brkList').innerHTML=(parts.length?parts.map(p=>`<span>${p[0]}: <b>${money(p[1])}</b></span>`).join(''):'<span>لم تُدخل بيانات بعد</span>')+(coTxt?`<span>زكاة الشركة (منفصلة): <b>${coTxt}</b></span>`:'')};
+
+$('brkBtn').addEventListener('click',()=>{const b=$('brk');b.hidden=!b.hidden;$('brkBtn').setAttribute('aria-expanded',!b.hidden)});
+document.addEventListener('input',run);document.addEventListener('change',run);
+document.addEventListener('click',e=>{if(e.target.id==='printCo'){try{window.print()}catch(_){}}});
+
+/* ===== تحديث سعر الذهب تلقائيًا (يعمل على موقع ahtc-eg.com) ===== */
+const setP=(d,src)=>{if(!(d&&d.p24>0))return false;$('p24').value=Math.round(d.p24);$('p21').value=Math.round(d.p21||d.p24*.875);if(d.pS>0)$('pS').value=(+d.pS).toFixed(2);
+ $('updTxt').textContent='آخر تحديث: '+new Date(d.t||Date.now()).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})+' — '+src;run();return true};
+const getJSON=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+const update=async force=>{
+ const today=new Date().toLocaleDateString('en-CA');
+ try{const c=JSON.parse(localStorage.getItem('ahtc-gold')||'null');if(!force&&c&&c.day===today&&setP(c,'سعر اليوم'))return}catch(_){}
+ $('updTxt').textContent='جارٍ تحديث السعر…';
+ let d=null,src='';
+ try{d=await getJSON('/api/gold');src='سعر عالمي محوّل للجنيه'}catch(_){}
+ if(!d||!(d.p24>0)){try{const [x,s,fx]=await Promise.all([getJSON('https://api.gold-api.com/price/XAU'),getJSON('https://api.gold-api.com/price/XAG'),getJSON('https://open.er-api.com/v6/latest/USD')]);
+  const egp=fx.rates.EGP,g=x.price/31.1035*egp;d={p24:g,p21:g*.875,pS:s.price/31.1035*egp,t:Date.now()};src='سعر عالمي محوّل للجنيه'}catch(_){d=null}}
+ if(d&&setP(d,src)){try{localStorage.setItem('ahtc-gold',JSON.stringify({...d,day:today}))}catch(_){}}
+ else $('updTxt').textContent='تعذّر التحديث التلقائي هنا — الأسعار المعروضة من 24 ديسمبر 2026، ويمكنك تعديلها يدويًا.'};
+$('updBtn').addEventListener('click',()=>update(true));
+
+show();run();update(false);
+}
+</script>
+
+</body>
+</html>

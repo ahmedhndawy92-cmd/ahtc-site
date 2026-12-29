@@ -39,7 +39,7 @@ def wa(text=None):
 
 CSS = open("style.css", encoding="utf-8").read() + PROMO_CSS
 
-NAV = [("/", "الرئيسية"), ("/news/", "الأخبار"), ("/services/", "الخدمات"), ("/tools/", "حاسبات"),
+NAV = [("/", "الرئيسية"), ("/news/", "الأخبار"), ("/services/", "الخدمات"), ("/tools/", "حاسبات"), ("/zakat/", "حاسبة الزكاة"),
        ("/articles/", "مقالات"), ("/feasibility/", "دراسات الجدوى"), ("/videos/", "فيديو"), ("/posts/", "منشورات"), ("/about/", "عن د. أحمد"), ("/contact/", "تواصل")]
 
 def page(path, title, meta, body, active="", schemas=(), kw="", ogtype="website", og="og.png"):
@@ -217,6 +217,7 @@ home = f"""
  <div class="head"><h2 class="rule light">برامج وأدوات مجانية</h2></div>
  <div class="tool-grid">
   <a class="tool" href="/tahweel/"><b>برنامج تحويل المنشأة الفردية لشركة</b><p>اعرف منشأتك تنفع تتحول بنفس رقم السجل ولا لأ، وجهّز المستندات واحسب المواعيد. وفق قرار 457 لسنة 2026.</p><span class="go">افتح البرنامج</span></a>
+  <a class="tool" href="/zakat/"><b>حاسبة الزكاة</b><p>احسب زكاة مالك وذهبك وتجارتك وزروعك وأنعامك وزكاة الفطر، مع إقرار زكوي للشركات وشرح مصارف الزكاة.</p><span class="go">احسب زكاتك</span></a>
   <a class="tool" href="/portal/#login"><b>بوابة عملاء AHTC</b><p>ارفع مستنداتك، وتابع حالة ملفك خطوة بخطوة، واحجز ميعاد استشارة من غير ما تتصل.</p><span class="go">ادخل البوابة</span></a>
   <a class="tool" href="/tools/"><b>حاسبات ضريبية</b><p>احسب صافي مرتبك، وضريبة النظام المبسط، وضريبة بيع شقة أو أرض في ثواني.</p><span class="go">افتح الحاسبات</span></a>
  </div>
@@ -338,7 +339,8 @@ tbody = page_hero("حاسبات وبرامج ضريبية مجانية", "احس
        "طبقًا لشرائح القانون 6 لسنة 2025 للمشروعات اللي حجم أعمالها لحد 20 مليون جنيه.", "/articles/simplified-tax-regime-guide-2026/") + \
   calc("realestate", "حاسبة ضريبة التصرفات العقارية", "اكتب ثمن البيع، ونحسب لك الضريبة.", "r-price", "ثمن البيع", "مثلًا 1800000",
        "2.5% من إجمالي قيمة التصرف لغير التجار.", "/articles/real-estate-disposition-tax-2026/") + \
-  f"""<section class="calc prog"><div><h2>برنامج تحويل المنشأة الفردية لشركة</h2><p>اعرف منشأتك تنفع تتحول بنفس رقم السجل ولا لأ، وجهّز المستندات، واحسب مواعيد الهيئة.</p><a class="btn" href="/tahweel/">افتح البرنامج</a></div></section>
+  f"""<section class="calc prog"><div><h2>حاسبة الزكاة</h2><p>كل أنواع الزكاة في شاشات منفصلة، بأسعار الذهب المحدّثة، مع إقرار زكوي للشركات وشرح القواعد الشرعية.</p><a class="btn" href="/zakat/">احسب زكاتك</a></div></section>
+<section class="calc prog"><div><h2>برنامج تحويل المنشأة الفردية لشركة</h2><p>اعرف منشأتك تنفع تتحول بنفس رقم السجل ولا لأ، وجهّز المستندات، واحسب مواعيد الهيئة.</p><a class="btn" href="/tahweel/">افتح البرنامج</a></div></section>
 <section class="calc prog"><div><h2>التقويم الضريبي</h2><p>كل مواعيد الإقرارات الشهرية وربع السنوية والسنوية في صفحة واحدة.</p><a class="btn" href="/calendar/">افتح التقويم</a></div></section>
 <section class="calc prog"><div><h2>قاموس المصطلحات الضريبية</h2><p>أكتر من 30 مصطلح بتسمعهم في المأمورية، متشرحين ببساطة.</p><a class="btn" href="/glossary/">افتح القاموس</a></div></section>
 <section class="calc prog"><div><h2>بوابة عملاء AHTC</h2><p>ارفع مستنداتك، وتابع ملفك، واحجز ميعاد استشارة.</p><a class="btn line" href="/portal/#login">ادخل البوابة</a></div></section></div>""" + TOOLS_JS + closing("النتيجة طلعت مختلفة عن اللي متوقعه؟", "ابعتلنا الأرقام على واتساب، ونراجعها لك على حالتك بالظبط.")
@@ -495,6 +497,16 @@ write("/contact/", page("/contact/", "الفروع والتواصل | مكتب �
 
 # program (kept as its own app)
 shutil.copytree("tahweel", OUT + "/tahweel"); shutil.copytree("feasibility", OUT + "/feasibility")
+# zakat calculator (its own app)
+shutil.copytree("zakat", OUT + "/zakat")
+_zp = OUT + "/zakat/index.html"
+_z = open(_zp, encoding="utf-8").read()
+_zt = "حاسبة الزكاة – كل أنواع الزكاة والإقرار الزكوي للشركات | د. أحمد هنداوي AHTC"
+_zd = "حاسبة زكاة مجانية من مكتب AHTC: زكاة المال والذهب والفضة وعروض التجارة والأسهم والزروع والأنعام والمستغلات وزكاة الفطر، مع إقرار زكوي للشركات وشرح مصارف الزكاة."
+_z = _z.replace("<title>حاسبة الزكاة</title>", f'<title>{_zt}</title>\n<meta name="description" content="{_zd}">\n<link rel="canonical" href="{BASE}/zakat/">\n<meta property="og:title" content="{_zt}">\n<meta property="og:description" content="{_zd}">\n<meta property="og:image" content="{BASE}/img/og.png">\n<meta property="og:url" content="{BASE}/zakat/">\n<link rel="icon" href="/img/icon32.png">', 1)
+assert _zt in _z
+_z = _z.replace("<body>", '<body>\n<a href="/" style="display:block;background:#000;color:#fff;text-align:center;padding:8px;font:600 14px system-ui;text-decoration:none">ارجع لموقع AHTC الرئيسي</a>', 1)
+open(_zp, "w", encoding="utf-8").write(_z)
 _p = OUT + "/tahweel/index.html"
 _t = open(_p, encoding="utf-8").read()
 _t = re.sub(r"/\* VOICE:.*?\*/\n?", "", _t, count=1, flags=re.S)
@@ -524,7 +536,7 @@ write("/404.html", page("/404.html", "الصفحة مش موجودة | AHTC", "�
     f'<section class="hero"><div class="wrap">{ROOF}<h1 style="font-size:clamp(48px,8vw,96px)">الصفحة دي مش موجودة</h1><p class="lede">ممكن اللينك اتغير. ابدأ من الرئيسية أو شوف الخدمات.</p><div class="actions"><a class="btn" href="/">الرئيسية</a><a class="btn line" href="/services/">الخدمات</a></div></div></section><div style="height:80px"></div>'))
 
 # sitemap / robots / headers
-urls = ["/", "/news/"] + [news_url(n) for n in NEWS] + ["/tools/", "/calendar/", "/glossary/", "/posts/", "/videos/", "/advertise/", "/services/"] + [f"/services/{s['slug']}/" for s in SERVICES] + ["/tahweel/", "/articles/"] + [f"/articles/{a['slug']}/" for a in ARTICLES] + ["/about/", "/contact/"]
+urls = ["/", "/news/"] + [news_url(n) for n in NEWS] + ["/tools/", "/calendar/", "/glossary/", "/posts/", "/videos/", "/advertise/", "/services/"] + [f"/services/{s['slug']}/" for s in SERVICES] + ["/tahweel/", "/zakat/", "/articles/"] + [f"/articles/{a['slug']}/" for a in ARTICLES] + ["/about/", "/contact/"]
 open(OUT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /portal/\n\nSitemap: {BASE}/sitemap.xml\n")
